@@ -1,9 +1,15 @@
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { mkdir, writeFile } from "node:fs/promises"
-import { dirname, resolve } from "node:path"
+import { dirname, resolve, join } from "node:path"
 import { stringify } from "yaml"
+import { fileURLToPath } from "node:url"
 
 import { CliError } from "./errors.js"
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
+// skills/ está en la raíz del repo, no en dist/
+const skillsRoot = resolve(__dirname, "..", "..", "skills")
 
 const flow = {
 	version: 1,
@@ -53,6 +59,27 @@ const files: Record<string, string> = {
 	"templates/decisions.md": "# Decisiones\n\nRegistra cada pregunta con su alcance, respuesta y fuente. No vuelvas a preguntar una decisión ya respondida para el mismo alcance.\n",
 	"templates/traceability.yaml": "links: []\npending: []\n",
 	"templates/tasks.md": "# Tareas\n\n- [ ] 1.1 [PENDIENTE: describir una actividad y su verificación.]\n",
+}
+
+// Copiar scripts de generación de cada skill
+const skillsToCopy = [
+	"rup-caso-de-uso",
+	"rup-diagrama-dominio",
+	"rup-diagrama-secuencias",
+	"rup-diagrama-secuencias-diseno",
+	"rup-diagrama-estados",
+	"rup-diagrama-paquetes",
+	"rup-diagrama-despliegue",
+	"rup-especificacion-suplementaria",
+	"rup-glosario"
+]
+
+for (const skill of skillsToCopy) {
+	const scriptPath = join(skillsRoot, skill, "scripts", "generar.py")
+	if (existsSync(scriptPath)) {
+		const relativePath = `scripts/${skill}/generar.py`
+		files[relativePath] = readFileSync(scriptPath, "utf8")
+	}
 }
 
 function filesTemplate(type: string, title: string, sections: string[]): string {
