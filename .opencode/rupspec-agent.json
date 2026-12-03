@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "/home/yoyoz/dev/rub-spect/.opencode/skills/rupspec-explore/SKILL.md",
+      "sha256": "f3ed299f4f8a88a34e46cc0df41d153baaeeb4487182a23a3e62b3f53513301c"
+    },
+    {
+      "path": "/home/yoyoz/dev/rub-spect/.opencode/skills/rupspec-propose/SKILL.md",
+      "sha256": "4388a420e6503397b44d3ec482ecbb02ec3c37b09c94c3de4b2b1113e340c787"
+    },
+    {
+      "path": "/home/yoyoz/dev/rub-spect/.opencode/skills/rupspec-apply/SKILL.md",
+      "sha256": "c88c07227051509e8fd48871ad2720fe75e11ceefd0d82a4cd30fd6ad19867f0"
+    },
+    {
+      "path": "/home/yoyoz/dev/rub-spect/.opencode/skills/rupspec-archive/SKILL.md",
+      "sha256": "a38489e366eb5971c248f7c857ba985df6a75ec77af92547ebf5638ccca80d8a"
+    }
+  ]
+}

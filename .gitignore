@@ -6,3 +6,21 @@ coverage/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# OpenSpec artifacts
+openspec/changes/*/
+openspec/specs/temp-*.md
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Skill symlinks (can be regenerated)
+.agents/skills/.openspec-target
+

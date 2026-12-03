@@ -1,0 +1,37 @@
+name: rup
+version: 1
+description: Workflow para especificación RUP (Visión, Casos de Uso, Diagramas, etc.)
+
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Propuesta de cambio/evolución RUP (por qué necesitamos el cambio)
+    template: proposal.md
+    requires: []
+
+  - id: specs
+    generates: "specs/**/*.md"
+    description: Especificaciones de requerimientos RUP (qué debe hacer el sistema)
+    template: spec.md
+    requires: [proposal]
+
+  - id: design
+    generates: design.md
+    description: Diseño técnico para diagramas o documentos (cómo lo construimos)
+    template: design.md
+    requires: [proposal]
+
+  - id: tasks
+    generates: tasks.md
+    description: Checklist de implementación (diagramas, documentos, validaciones)
+    template: tasks.md
+    requires: [specs, design]
+
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: |
+    Read context files, work through pending tasks, mark complete as you go.
+    For RUP document generation tasks, use the appropriate skill from skills/rup-*.
+    For diagram generation, use the corresponding script in skills/rup-*/scripts/.
+    Always run validation before final delivery.

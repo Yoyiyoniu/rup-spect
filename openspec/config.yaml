@@ -1,0 +1,37 @@
+schema: rup
+
+context: |
+  Tech stack: TypeScript, Node.js (22+), ESM modules
+  Package manager: pnpm
+  CLI framework: Commander.js
+
+  Product language:
+  - Write RUP specifications in user-facing product behavior language
+  - Requirements should describe the experience, observable behavior, and product contract
+  - Avoid implementation-negative statements when a positive user outcome can express the same rule
+  - Put internal mechanisms in design.md or tasks.md unless the mechanism is part of the user-facing contract
+
+  RUP-specific requirements:
+  - Documentos RUP: Use Case Specs (.docx), Diagramas (.puml), Glosarios (.odt)
+  - Visualización: Diagramas de dominio, secuencias, estados, paquetes y despliegue
+  - Validación: Spanish linter, humanizer for final delivery
+  - Referencias: Material Unidad 1-5, negative prompt, redaccion rules
+
+rules:
+  specs:
+    - Include scenarios for document generation when documenting behaviors
+    - Requirements involving documents must specify format (.docx, .puml, .odt)
+    - Prefer user-facing product behavior over internal implementation mechanics
+    - If we generate artifacts, specify by explicit list lookup, not pattern matching
+  tasks:
+    - Add document generation tasks when changing RUP artifacts
+    - Include validation steps (lint, humanizer) before final delivery
+  design:
+    - Document any format-specific behavior or limitations
+    - Use existing patterns in skills/rup-*/scripts/
+    - Prefer explicit list lookups over pattern matching
+
+metadata:
+  project: RUPSpec
+  version: "1.0"
+  description: "Rational Unified Process specification generator with planning"
