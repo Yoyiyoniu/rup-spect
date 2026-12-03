@@ -32,6 +32,18 @@ describe("integración con agentes", () => {
 		expect(propose).toContain("ambigüedad")
 	})
 
+	it("en claude-code sólo apply y archive exigen invocación manual y reciben el id del cambio", () => {
+		expect(runCli(["agent", "install", "claude-code"], directory).status).toBe(0)
+		const read = (workflow: string) => readFileSync(join(directory, ".claude", "skills", `rupspec-${workflow}`, "SKILL.md"), "utf8")
+
+		expect(read("apply")).toContain("disable-model-invocation: true")
+		expect(read("archive")).toContain("disable-model-invocation: true")
+		expect(read("explore")).not.toContain("disable-model-invocation")
+		expect(read("propose")).not.toContain("disable-model-invocation")
+		expect(read("apply")).toContain("$ARGUMENTS")
+		expect(read("archive")).toContain("$ARGUMENTS")
+	})
+
 	it("no reemplaza una edición local aunque se confirme actualizar otra versión", () => {
 		expect(runCli(["agent", "install", "opencode"], directory).status).toBe(0)
 		const path = join(directory, ".opencode", "skills", "rupspec-propose", "SKILL.md")
