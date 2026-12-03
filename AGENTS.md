@@ -159,35 +159,35 @@ Agent: Archives change
 
 ---
 
-## Documentación deSGPI/SGPM (referencia)
+## Diagram Organization (SGPM reference)
 
-En projects como SGPM, los diagramas se organizan por tipo en carpetas:
+In projects like SGPM, diagrams are organized by type in separate folders:
 
 ```
 docs/
-├── diagramas-estados/        # Diagramas con estados (DE_*)
+├── state-diagrams/        # State diagrams (DE_*)
 │   ├── DE Cita.puml/png
 │   ├── DE Cobro.puml/png
 │   └── ...
-├── diagramas-secuencia/      # Diagramas de secuencia (DS_*)
+├── sequence-diagrams/     # Sequence diagrams (DS_*)
 │   ├── DS Atender incidencia.puml/png
 │   ├── DS Atender incidencia - Clasificar...puml/png
 │   └── ...
-├── diagrama-casos-de-uso/    # Diagramas de casos de uso (MCU_*)
+├── use-case-diagrams/     # Use case diagrams (MCU_*)
 │   └── Modelo de casos de uso SGI.puml/png
-├── diagrama-clases/          # Diagramas de clases (DC_*)
+├── class-diagrams/        # Class diagrams (DC_*)
 │   ├── DC Administrar inmuebles.puml/png
 │   └── ...
-├── diagrama-despliegue/      # Diagramas de despliegue
-├── diagrama-paquetes/        # Diagramas de paquetes
-└── diagrama-paquetes/        # Diagramas de paquetes
+├── deployment-diagrams/   # Deployment diagrams (DD_*)
+├── package-diagrams/      # Package diagrams (DP_*)
+└── sequence-diagrams-design/  # Design sequence diagrams (DS_*)
 ```
 
-**Nota importante**: Un mismo diagrama puede tener múltiples "view":
-- Diagrama general: `DS Atender incidencia.puml`
-- Diagramas específicos: `DS Atender incidencia - Clasificar incidencia.puml`
+**Important note**: A single diagram can have multiple "views":
+- General diagram: `DS Atender incidencia.puml`
+- Specific views: `DS Atender incidencia - Clasificar incidencia.puml`
 
-Esto permite tener visibilidad general y también detalles específicos.
+This allows both high-level visibility and specific detail views.
 
 ---
 
@@ -195,22 +195,42 @@ Esto permite tener visibilidad general y también detalles específicos.
 
 ```
 rub-spect/
-├── rup/                          # Workspace RUP (creado por init)
+├── rup/                          # Workspace RUP (created by init)
 │   ├── config.yaml
-│   ├── flows/                    # flows por categoría
-│   │   ├── analisis/            # Flows de análisis
-│   │   │   └── flujo-analisis.yaml
-│   │   ├── disenio/             # Flows de diseño
-│   │   │   └── flujo-disenio.yaml
-│   │   └── comunes/             # Flows comunes
-│   │       └── comunes.yaml
-│   ├── artifacts/               # Artefactos oficiales
-│   ├── templates/               # Plantillas
-│   └── changes/                 # Cambios
-├── .opencode/skills/            # Skills agent (creado por agent install)
-├── openspec/                    # OpenSpec (opcional)
-├── AGENTS.md                    # Instrucciones
-└── skills/                      # Document generation (existente)
+│   ├── flows/                    # flows by category
+│   │   ├── analysis/            # Analysis phase flows
+│   │   │   └── analysis.yaml
+│   │   ├── design/              # Design phase flows
+│   │   │   └── design.yaml
+│   │   └── common/              # Common artifacts
+│   │       └── common.yaml
+│   ├── artifacts/               # Official artifacts
+│   │   ├── vision.md
+│   │   ├── glossary.md
+│   │   └── supplementary.md
+│   ├── templates/               # Templates
+│   │   ├── proposal.md
+│   │   ├── analysis.md
+│   │   ├── design.md
+│   │   ├── tasks.md
+│   │   ├── use-case.md
+│   │   ├── class-diagrams/
+│   │   │   └── class-diagram.md
+│   │   ├── state-diagrams/
+│   │   │   └── state-diagram.md
+│   │   ├── sequence-diagrams/
+│   │   │   └── sequence-diagram.md
+│   │   ├── sequence-diagrams-design/
+│   │   │   └── sequence-diagram-design.md
+│   │   ├── package-diagrams/
+│   │   │   └── package-diagram.md
+│   │   └── deployment-diagrams/
+│   │       └── deployment-diagram.md
+│   └── changes/                 # Changes
+├── .opencode/skills/            # Agent skills (created by agent install)
+├── openspec/                    # OpenSpec (optional)
+├── AGENTS.md                    # Instructions
+└── skills/                      # Document generation (existing)
 ```
 
 ---
