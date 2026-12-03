@@ -1,0 +1,18 @@
+links:
+  - from: uc-consultar-libro
+    to: vision
+    type: deriva-de
+    source: característica ficticia consultar-disponibilidad
+  - from: analysis-consultar-libro
+    to: uc-consultar-libro
+    type: realiza
+    source: UCS ficticia aprobada
+  - from: design-consultar-libro
+    to: analysis-consultar-libro
+    type: refina
+    source: análisis ficticio aprobado
+  - from: design-consultar-libro
+    to: uc-consultar-libro
+    type: verifica
+    source: escenario ficticio de consulta
+pending: []

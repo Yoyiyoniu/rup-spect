@@ -1,0 +1,18 @@
+version: 1
+id: ejemplo-consulta
+flow: rup-lite
+state: draft
+approved: false
+affectedArtifacts:
+  - type: vision
+    delta: deltas/vision.md
+    target: artifacts/vision.md
+  - type: use-case
+    delta: deltas/use-case.md
+    target: artifacts/use-cases/consultar-libro.md
+  - type: analysis
+    delta: deltas/analysis.md
+    target: artifacts/analysis/consultar-libro.md
+  - type: design
+    delta: deltas/design.md
+    target: artifacts/design/consultar-libro.md

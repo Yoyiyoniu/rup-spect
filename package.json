@@ -1,0 +1,40 @@
+{
+	"name": "rupspec",
+	"version": "0.1.0",
+	"description": "CLI local para gestionar cambios y trazabilidad de artefactos RUP",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@10.34.5",
+	"engines": {
+		"node": ">=22.0.0"
+	},
+	"bin": {
+		"rupspec": "./dist/src/cli.js"
+	},
+	"files": [
+		"dist",
+		"docs",
+		"skills",
+		"!**/__pycache__",
+		"!**/*.py[cod]",
+		"!skills/rup-comun/tests",
+		"examples",
+		"README.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"lint": "tsc -p tsconfig.json --noEmit",
+		"test": "pnpm build && vitest run"
+	},
+	"dependencies": {
+		"commander": "^14.0.0",
+		"yaml": "^2.8.3",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@types/node": "^22.12.0",
+		"typescript": "^6.0.3",
+		"vitest": "^5.0.3"
+	}
+}
