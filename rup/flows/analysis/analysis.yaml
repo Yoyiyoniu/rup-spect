@@ -1,0 +1,75 @@
+version: 1
+name: analysis
+artifacts:
+  - id: proposal
+    path: proposal.md
+    requires: []
+    instruction: Describe the purpose, scope, and affected RUP artifacts.
+  - id: deltas
+    path: deltas/
+    requires:
+      - proposal
+    instruction: Declare ADDED, MODIFIED or REMOVED requirements with verifiable scenarios.
+  - id: traceability
+    path: traceability.yaml
+    requires:
+      - proposal
+      - deltas
+    instruction: Register links, provenance, and pending items without inventing data.
+  - id: tasks
+    path: tasks.md
+    requires:
+      - deltas
+      - traceability
+    instruction: Write numbered tasks with observable verification.
+  - id: use-cases
+    path: use-cases/
+    requires:
+      - proposal
+      - deltas
+    instruction: Write Use Case specifications with flows, pre/postconditions, and actors.
+  - id: state-diagrams
+    path: state-diagrams/
+    requires:
+      - use-cases
+    instruction: Create state diagrams for domain entities (DE_*.puml).
+  - id: sequence-diagrams
+    path: sequence-diagrams/
+    requires:
+      - use-cases
+    instruction: Create sequence diagrams for main use cases (DS_*.puml).
+  - id: class-diagrams-analysis
+    path: class-diagrams-analysis/
+    requires:
+      - use-cases
+    instruction: Create domain class diagrams (DC_*.puml).
+artifactTypes:
+  - id: vision
+    template: ../common/vision.md
+    requires: []
+    required: false
+  - id: glossary
+    template: ../common/glossary.md
+    requires: []
+    required: false
+  - id: supplementary
+    template: ../common/supplementary.md
+    requires: []
+    required: false
+  - id: use-case-analysis
+    template: ../common/use-case.md
+    requires:
+      - vision
+    required: true
+  - id: analysis
+    template: ../common/analysis.md
+    requires:
+      - use-case-analysis
+    required: true
+apply:
+  requires:
+    - tasks
+    - use-cases
+    - state-diagrams
+    - sequence-diagrams
+    - class-diagrams-analysis

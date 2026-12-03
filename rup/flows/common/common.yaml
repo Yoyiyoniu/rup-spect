@@ -1,27 +1,27 @@
 version: 1
-name: comunes
+name: common
 artifacts:
   - id: proposal
     path: proposal.md
     requires: []
-    instruction: Describe el propósito, alcance y artefactos RUP afectados.
+    instruction: Describe the purpose, scope, and affected RUP artifacts.
   - id: deltas
     path: deltas/
     requires:
       - proposal
-    instruction: Declara requisitos ADDED, MODIFIED o REMOVED con escenarios verificables.
+    instruction: Declare ADDED, MODIFIED or REMOVED requirements with verifiable scenarios.
   - id: traceability
     path: traceability.yaml
     requires:
       - proposal
       - deltas
-    instruction: Registra vínculos, procedencia y pendientes sin inventar datos.
+    instruction: Register links, provenance, and pending items without inventing data.
   - id: tasks
     path: tasks.md
     requires:
       - deltas
       - traceability
-    instruction: Escribe tareas numeradas con verificación observable.
+    instruction: Write numbered tasks with observable verification.
 artifactTypes:
   - id: vision
     template: vision.md

@@ -1,0 +1,72 @@
+version: 1
+name: design
+artifacts:
+  - id: proposal
+    path: proposal.md
+    requires: []
+    instruction: Describe the purpose, scope, and affected RUP artifacts.
+  - id: deltas
+    path: deltas/
+    requires:
+      - proposal
+    instruction: Declare ADDED, MODIFIED or REMOVED requirements with verifiable scenarios.
+  - id: traceability
+    path: traceability.yaml
+    requires:
+      - proposal
+      - deltas
+    instruction: Register links, provenance, and pending items without inventing data.
+  - id: tasks
+    path: tasks.md
+    requires:
+      - deltas
+      - traceability
+    instruction: Write numbered tasks with observable verification.
+  - id: use-cases-design
+    path: use-cases-design/
+    requires:
+      - proposal
+      - deltas
+    instruction: Write Use Case specifications tailored to the architecture.
+  - id: class-diagrams
+    path: class-diagrams/
+    requires:
+      - use-cases-design
+    instruction: Create design class diagrams with classes, attributes, and methods (DC_*.puml).
+  - id: sequence-diagrams-design
+    path: sequence-diagrams-design/
+    requires:
+      - use-cases-design
+      - class-diagrams
+    instruction: Create sequence diagrams for design with components and messaging (DS_*.puml).
+  - id: package-diagrams
+    path: package-diagrams/
+    requires:
+      - class-diagrams
+    instruction: Create package diagrams for system organization (DP_*.puml).
+  - id: deployment-diagrams
+    path: deployment-diagrams/
+    requires:
+      - sequence-diagrams-design
+    instruction: Create deployment diagrams for physical architecture (DD_*.puml).
+artifactTypes:
+  - id: vision
+    template: ../common/vision.md
+    requires: []
+    required: false
+  - id: glossary
+    template: ../common/glossary.md
+    requires: []
+    required: false
+  - id: supplementary
+    template: ../common/supplementary.md
+    requires: []
+    required: false
+apply:
+  requires:
+    - tasks
+    - use-cases-design
+    - class-diagrams
+    - sequence-diagrams-design
+    - package-diagrams
+    - deployment-diagrams
