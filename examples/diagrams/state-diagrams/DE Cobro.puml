@@ -1,0 +1,15 @@
+@startuml
+title DE Cobro
+hide empty description
+' Cobro: Renta que debe el Arrendatario en un mes. Empieza en Pendiente y termina en Pagado, o pasa por Vencido si no se paga a tiempo.
+
+state Pendiente
+state Pagado
+state Vencido
+
+[*] --> Pendiente
+Pendiente --> Pagado : pago de renta
+Pendiente --> Vencido : vencimiento de la fecha límite de pago
+Vencido --> Pagado : pago de renta
+Pagado --> [*]
+@enduml

@@ -1,0 +1,26 @@
+@startuml DS08_Programar_reparacion_Modificar_programacion
+title SGI - Programar reparación: Modificar programación
+hide footbox
+autonumber
+actor Administrador
+actor Arrendatario
+boundary "Pantalla Reparaciones" as UI
+control "Control Reparaciones" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar reparación y "Modificar"
+UI -> CTRL : obtenerReparacion(id)
+CTRL -> BD : consultar reparación
+BD --> CTRL : fecha y hora actuales
+CTRL --> UI : fecha y hora actuales
+UI --> Administrador : Mostrar fecha y hora actuales
+Administrador -> UI : Confirmar nueva fecha y hora
+UI -> CTRL : modificarReparacion(id, fecha, hora)
+CTRL -> BD : actualizar reparación
+BD --> CTRL : OK
+CTRL -> BD : insertar aviso al arrendatario
+BD --> CTRL : OK
+CTRL --> UI : reparación modificada
+UI -> Arrendatario : Avisar el cambio por correo y en la aplicación
+UI --> Administrador : "Reparación modificada correctamente"
+@enduml

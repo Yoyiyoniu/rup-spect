@@ -1,0 +1,16 @@
+@startuml DS12_Mantener_contratos_Dar_de_baja_contrato
+title SGI - Mantener contratos: Dar de baja contrato
+hide footbox
+autonumber
+actor "Encargada de contratos" as Encargadadecontratos
+boundary "Pantalla Gestión de Contratos" as UI
+control "Control Gestión de Contratos" as CTRL
+database "BD SGI" as BD
+
+Encargadadecontratos -> UI : Confirmar baja del contrato
+UI -> CTRL : darDeBajaContrato(id)
+CTRL -> BD : registrar baja del contrato
+BD --> CTRL : OK
+CTRL --> UI : contrato dado de baja
+UI --> Encargadadecontratos : "Contrato dado de baja correctamente"
+@enduml

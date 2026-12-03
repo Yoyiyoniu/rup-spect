@@ -1,0 +1,49 @@
+@startuml DS09_Realizar_pago_de_renta
+title SGI - Realizar pago de renta
+hide footbox
+autonumber
+actor Arrendatario
+actor "Pasarela de pago" as Pasareladepago <<sistema>>
+actor Administrador
+boundary "Pantalla Pagos" as UI
+control "Control Pagos" as CTRL
+database "BD SGI" as BD
+
+Arrendatario -> UI : Ingresar al pago de renta
+UI -> CTRL : obtenerPagoPendiente(idDeArrendatario)
+CTRL -> BD : consultar cobro pendiente
+BD --> CTRL : pago pendiente
+CTRL --> UI : pago pendiente
+UI --> Arrendatario : Mostrar pago de renta pendiente
+Arrendatario -> UI : Realizar pago
+UI --> Arrendatario : Solicitar datos de pago
+alt Salida del pago
+  Arrendatario -> UI : Salir del pago
+  UI -> CTRL : salirDelPago(idCobro)
+  CTRL --> UI : pago pendiente
+  UI --> Arrendatario : Mostrar el pago como pendiente
+else Pago enviado
+  loop Hasta que la Pasarela de pago apruebe el pago
+    Arrendatario -> UI : Proporcionar datos de pago
+    UI -> CTRL : procesarPago(idCobro, datosDePago)
+    CTRL -> Pasareladepago : cobrar(monto, datosDePago)
+    Pasareladepago --> CTRL : resultado del pago
+    alt Error en el pago
+      CTRL --> UI : pago rechazado
+      UI --> Arrendatario : Informar el error en el pago
+    else Pago aprobado
+      CTRL -> BD : insertar pago
+      BD --> CTRL : OK
+      CTRL -> BD : cambiar estado del cobro a Pagado
+      BD --> CTRL : OK
+      CTRL -> BD : insertar recibo
+      BD --> CTRL : OK
+      CTRL -> BD : insertar notificación del pago
+      BD --> CTRL : OK
+      CTRL --> UI : pago aprobado y recibo
+      UI --> Arrendatario : Informar pago aprobado y entregar recibo digital
+      UI -> Administrador : Notificar el pago recibido
+    end
+  end
+end
+@enduml

@@ -1,0 +1,16 @@
+@startuml DS12_Mantener_contratos_Renovar_contrato
+title SGI - Mantener contratos: Renovar contrato
+hide footbox
+autonumber
+actor "Encargada de contratos" as Encargadadecontratos
+boundary "Pantalla Gestión de Contratos" as UI
+control "Control Gestión de Contratos" as CTRL
+database "BD SGI" as BD
+
+Encargadadecontratos -> UI : Confirmar renovación del contrato
+UI -> CTRL : renovarContrato(id)
+CTRL -> BD : registrar renovación del contrato
+BD --> CTRL : OK
+CTRL --> UI : contrato renovado
+UI --> Encargadadecontratos : "Contrato renovado correctamente"
+@enduml

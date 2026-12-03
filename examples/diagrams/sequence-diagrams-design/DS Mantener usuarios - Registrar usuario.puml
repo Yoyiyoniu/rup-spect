@@ -1,0 +1,42 @@
+@startuml DS02_Mantener_usuarios_Registrar_usuario
+title SGI - Mantener usuarios: Registrar usuario
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Usuarios" as UI
+control "Control Usuarios" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar "Registrar usuario"
+UI --> Administrador : Solicitar datos del usuario
+Administrador -> UI : Proporcionar datos del usuario
+UI -> CTRL : validarDatos(usuario)
+alt Datos inválidos
+  CTRL --> UI : datos por corregir
+  UI --> Administrador : Indicar datos por corregir
+  Administrador -> UI : Corregir datos
+else Datos válidos
+  CTRL -> BD : consultar usuario por correo electrónico
+  BD --> CTRL : resultado de la búsqueda
+  alt Usuario duplicado
+    CTRL --> UI : registro duplicado
+    UI --> Administrador : Informar que el correo electrónico ya está registrado
+  else Correo nuevo
+    CTRL --> UI : datos válidos
+    UI --> Administrador : Solicitar confirmación del registro
+    alt Operación cancelada
+      Administrador -> UI : Cancelar operación
+      UI -> CTRL : cancelarOperacion()
+      CTRL --> UI : cambios descartados
+      UI --> Administrador : Mostrar usuarios registrados
+    else Registro confirmado
+      Administrador -> UI : Confirmar registro
+      UI -> CTRL : registrarUsuario(usuario)
+      CTRL -> BD : crear cuenta del usuario
+      BD --> CTRL : OK
+      CTRL --> UI : registro exitoso
+      UI --> Administrador : "Usuario registrado correctamente"
+    end
+  end
+end
+@enduml

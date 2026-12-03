@@ -1,0 +1,56 @@
+@startuml DS11_Consultar_contrato
+title SGI - Consultar contrato
+hide footbox
+autonumber
+actor Arrendatario
+actor Administrador
+actor "Encargada de contratos" as Encargadadecontratos
+boundary "Pantalla Contratos" as UI
+control "Control Consulta de Contratos" as CTRL
+database "BD SGI" as BD
+
+== Consulta como Arrendatario ==
+Arrendatario -> UI : Ingresar a la sección de contratos
+UI -> CTRL : obtenerContratos(idDeArrendatario)
+CTRL -> BD : consultar contratos del arrendatario
+BD --> CTRL : lista de contratos
+CTRL --> UI : lista de contratos
+UI --> Arrendatario : Mostrar contratos del arrendatario
+alt Consulta cancelada
+  Arrendatario -> UI : Cancelar consulta
+  UI --> Arrendatario : Mostrar de nuevo los contratos
+else Contrato seleccionado
+  Arrendatario -> UI : Seleccionar contrato
+  UI -> CTRL : obtenerContrato(id)
+  CTRL -> BD : consultar contrato
+  BD --> CTRL : datos del contrato
+  CTRL --> UI : datos del contrato
+  UI --> Arrendatario : Mostrar contrato seleccionado
+end
+== Consulta como Administrador ==
+Administrador -> UI : Ingresar a la sección de contratos
+UI -> CTRL : obtenerContratosRegistrados()
+CTRL -> BD : consultar contratos registrados
+BD --> CTRL : lista de contratos
+CTRL --> UI : lista de contratos
+UI --> Administrador : Mostrar contratos registrados
+Administrador -> UI : Seleccionar contrato
+UI -> CTRL : obtenerContrato(id)
+CTRL -> BD : consultar contrato
+BD --> CTRL : datos del contrato
+CTRL --> UI : datos del contrato
+UI --> Administrador : Mostrar contrato seleccionado
+== Consulta como Encargada de contratos ==
+Encargadadecontratos -> UI : Ingresar a la sección de contratos
+UI -> CTRL : obtenerContratosRegistrados()
+CTRL -> BD : consultar contratos registrados
+BD --> CTRL : lista de contratos
+CTRL --> UI : lista de contratos
+UI --> Encargadadecontratos : Mostrar contratos registrados
+Encargadadecontratos -> UI : Seleccionar contrato
+UI -> CTRL : obtenerContrato(id)
+CTRL -> BD : consultar contrato
+BD --> CTRL : datos del contrato
+CTRL --> UI : datos del contrato
+UI --> Encargadadecontratos : Mostrar contrato seleccionado
+@enduml

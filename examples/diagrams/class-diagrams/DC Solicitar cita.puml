@@ -1,0 +1,17 @@
+@startuml
+title DC Solicitar cita
+hide circle
+hide empty members
+
+class PantallaCitas <<boundary>>
+class ControlCitas <<control>> {
+  obtenerDisponibilidad(idInmueble)
+  registrarCita(idInmueble, datosDeLaCita)
+  cancelarCita(id)
+  reagendarCita(id, dia, hora)
+}
+class BDSGI <<entity>>
+
+PantallaCitas "1" -- "1" ControlCitas
+ControlCitas "1" -- "1" BDSGI
+@enduml

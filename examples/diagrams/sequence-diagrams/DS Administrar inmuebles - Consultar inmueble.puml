@@ -1,0 +1,16 @@
+@startuml DS01_Administrar_inmuebles_Consultar_inmueble
+title SGI - Administrar inmuebles: Consultar inmueble
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Inmuebles" as UI
+control "Control Inmuebles" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar inmueble del listado
+UI -> CTRL : obtenerInmueble(id)
+CTRL -> BD : consultar inmueble
+BD --> CTRL : datos del inmueble
+CTRL --> UI : datos del inmueble
+UI --> Administrador : Mostrar datos, estado de arrendamiento y capacidad de personas
+@enduml

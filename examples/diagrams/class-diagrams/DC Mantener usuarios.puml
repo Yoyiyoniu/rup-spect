@@ -1,0 +1,21 @@
+@startuml
+title DC Mantener usuarios
+hide circle
+hide empty members
+
+class PantallaUsuarios <<boundary>>
+class ControlUsuarios <<control>> {
+  obtenerUsuarios()
+  validarDatos(usuario)
+  cancelarOperacion()
+  registrarUsuario(usuario)
+  obtenerUsuario(id)
+  validarDatos(cambios)
+  actualizarUsuario(id, cambios)
+  desactivarUsuario(id)
+}
+class BDSGI <<entity>>
+
+PantallaUsuarios "1" -- "1" ControlUsuarios
+ControlUsuarios "1" -- "1" BDSGI
+@enduml

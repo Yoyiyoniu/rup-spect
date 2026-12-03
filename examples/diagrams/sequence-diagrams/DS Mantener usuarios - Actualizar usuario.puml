@@ -1,0 +1,25 @@
+@startuml DS02_Mantener_usuarios_Actualizar_usuario
+title SGI - Mantener usuarios: Actualizar usuario
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Usuarios" as UI
+control "Control Usuarios" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar usuario y "Actualizar"
+UI -> CTRL : obtenerUsuario(id)
+CTRL -> BD : consultar usuario
+BD --> CTRL : datos actuales
+CTRL --> UI : datos actuales
+UI --> Administrador : Mostrar datos actuales del usuario
+Administrador -> UI : Proporcionar datos modificados
+UI -> CTRL : validarDatos(cambios)
+CTRL --> UI : datos válidos
+Administrador -> UI : Confirmar cambios
+UI -> CTRL : actualizarUsuario(id, cambios)
+CTRL -> BD : actualizar usuario
+BD --> CTRL : OK
+CTRL --> UI : actualización exitosa
+UI --> Administrador : "Usuario actualizado correctamente"
+@enduml

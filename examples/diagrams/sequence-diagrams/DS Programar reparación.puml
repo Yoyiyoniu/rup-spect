@@ -1,0 +1,98 @@
+@startuml DS08_Programar_reparacion
+title SGI - Programar reparación
+hide footbox
+autonumber
+actor Administrador
+actor Arrendatario
+boundary "Pantalla Reparaciones" as UI
+control "Control Reparaciones" as CTRL
+database "BD SGI" as BD
+
+== Programar reparación ==
+Administrador -> UI : Ingresar a la programación de reparaciones
+UI -> CTRL : obtenerIncidenciasReportadas()
+CTRL -> BD : consultar incidencias con estado Reportada
+BD --> CTRL : lista de incidencias
+alt Sin incidencias reportadas
+  CTRL --> UI : sin incidencias
+  UI --> Administrador : Informar que no hay incidencias por programar
+else Hay incidencias reportadas
+  CTRL --> UI : lista de incidencias
+  UI --> Administrador : Mostrar incidencias reportadas
+  Administrador -> UI : Seleccionar incidencia
+  UI --> Administrador : Mostrar incidencia y solicitar fecha y hora
+  Administrador -> UI : Confirmar fecha y hora
+  UI -> CTRL : programarReparacion(idIncidencia, fecha, hora)
+  CTRL -> BD : consultar horario del administrador
+  BD --> CTRL : horario
+  alt Cruce de horarios
+    CTRL --> UI : cruce de horarios
+    UI --> Administrador : Informar el cruce de horarios
+  else Horario libre
+    CTRL -> BD : insertar reparación
+    BD --> CTRL : OK
+    CTRL -> BD : cambiar estado de la incidencia a Agendada
+    BD --> CTRL : OK
+    CTRL -> BD : insertar aviso al arrendatario
+    BD --> CTRL : OK
+    CTRL --> UI : reparación programada
+    UI -> Arrendatario : Avisar la reparación por correo y en la aplicación
+    UI --> Administrador : "Reparación programada correctamente"
+  end
+end
+== Reportar incidencia ==
+Arrendatario -> UI : Reportar incidencia
+UI --> Arrendatario : Solicitar descripción y fotos
+Arrendatario -> UI : Proporcionar descripción y fotos
+UI -> CTRL : reportarIncidencia(descripcion, fotos)
+CTRL -> BD : insertar incidencia con estado Reportada
+BD --> CTRL : OK
+CTRL -> BD : insertar aviso de nueva incidencia
+BD --> CTRL : OK
+CTRL --> UI : incidencia reportada
+UI --> Arrendatario : "Incidencia reportada correctamente"
+UI -> Administrador : Notificar la nueva incidencia
+== Consultar programación ==
+Administrador -> UI : Ingresar a la consulta de programaciones
+UI -> CTRL : obtenerReparaciones()
+CTRL -> BD : consultar reparaciones agendadas
+BD --> CTRL : lista de reparaciones
+CTRL --> UI : lista de reparaciones
+UI --> Administrador : Mostrar reparaciones agendadas
+Administrador -> UI : Seleccionar reparación
+UI -> CTRL : obtenerReparacion(id)
+CTRL -> BD : consultar reparación
+BD --> CTRL : fecha, hora y estado
+CTRL --> UI : fecha, hora y estado
+UI --> Administrador : Mostrar fecha, hora y estado de la reparación
+== Modificar programación ==
+Administrador -> UI : Seleccionar reparación y "Modificar"
+UI -> CTRL : obtenerReparacion(id)
+CTRL -> BD : consultar reparación
+BD --> CTRL : fecha y hora actuales
+CTRL --> UI : fecha y hora actuales
+UI --> Administrador : Mostrar fecha y hora actuales
+Administrador -> UI : Confirmar nueva fecha y hora
+UI -> CTRL : modificarReparacion(id, fecha, hora)
+CTRL -> BD : actualizar reparación
+BD --> CTRL : OK
+CTRL -> BD : insertar aviso al arrendatario
+BD --> CTRL : OK
+CTRL --> UI : reparación modificada
+UI -> Arrendatario : Avisar el cambio por correo y en la aplicación
+UI --> Administrador : "Reparación modificada correctamente"
+== Cancelar programación ==
+Administrador -> UI : Seleccionar reparación y "Cancelar"
+UI --> Administrador : Solicitar confirmación de la cancelación
+Administrador -> UI : Confirmar cancelación
+UI -> CTRL : cancelarReparacion(id)
+CTRL -> BD : cancelar reparación
+BD --> CTRL : OK
+CTRL -> BD : cambiar estado de la incidencia a Reportada
+BD --> CTRL : OK
+CTRL -> BD : insertar aviso al arrendatario
+BD --> CTRL : OK
+CTRL --> UI : reparación cancelada
+UI -> Arrendatario : Avisar la cancelación por correo y en la aplicación
+UI --> Administrador : "Reparación cancelada correctamente"
+@enduml

@@ -1,0 +1,203 @@
+@startuml
+title Clases dominio Sistema de Gestión de Inmuebles (SGI)
+hide circle
+skinparam classBackgroundColor #81CDF2
+skinparam classBorderColor #2E6F8E
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' Usuario: Persona con cuenta en el Sistema. Su rol es Administrador, Encargada de contratos o Arrendatario.
+class Usuario {
+  - nombreCompleto : Texto
+  - direccion : Texto
+  - numeroTelefonico : Texto
+  - correoElectronico : Texto
+  - contactoSecundario : Texto
+  - estaActivo : Booleano
+  + registrar()
+  + actualizar()
+  + desactivar()
+}
+
+' Arrendatario: Usuario que renta un inmueble, firma sus contratos, paga la renta y reporta incidencias.
+class Arrendatario {
+  - idDeArrendatario : Texto
+}
+
+' Administrador: Usuario encargado de las viviendas. Firma los contratos como Arrendador, programa las reparaciones y atiende las citas.
+class Administrador {
+}
+
+' EncargadaDeContratos: Usuario que sube, edita y asigna los contratos. No administra los inmuebles.
+class EncargadaDeContratos {
+}
+
+' Horario: Días y horas en que el Administrador atiende citas y reparaciones.
+class Horario {
+  - dia : Texto
+  - horaDeInicio : Hora
+  - horaDeFin : Hora
+}
+
+' Inmueble: Vivienda que la inmobiliaria publica y renta. Pasa a No disponible cuando se llena.
+class Inmueble {
+  - nombre : Texto
+  - direccion : Texto
+  - zona : Texto
+  - foto : Imagen [1..*]
+  - precio : Dinero
+  - numeroDeRecamaras : Entero
+  - numeroDeBanos : Entero
+  - superficieEnMetrosCuadrados : Decimal
+  - numeroDePisos : Entero
+  - capacidadDePersonas : Entero
+  - numeroDeEspaciosLibres : Entero
+  - contactoDelEncargado : Texto
+  - asesor : Texto
+  - ubicacionEnMapa : Texto
+  - descripcion : Texto
+  - estaArrendado : Booleano
+  - estaDisponible : Booleano
+  + registrar()
+  + consultar()
+  + modificar()
+  + eliminar()
+  + buscar()
+}
+
+' Contrato: Acuerdo de renta de un inmueble. Queda Vigente cuando todas las partes lo firman.
+class Contrato {
+  - idDeContrato : Texto
+  - diaDelContrato : Fecha
+  - nombreDelPropietario : Texto
+  - clausulaLegal : Texto [1..*]
+  - declaracion : Texto [1..*]
+  - estado : EstadoDeContrato
+  + preparar()
+  + editar()
+  + renovar()
+  + darDeBaja()
+  + firmar()
+  + consultar()
+}
+
+' PlantillaDeContrato: Documento base que el Encargada de contratos sube para preparar un contrato.
+class PlantillaDeContrato {
+  - archivo : Documento
+}
+
+' Firma: Firma electrónica de una de las partes del contrato.
+class Firma {
+  - fecha : Fecha
+}
+
+' Incidencia: Falla de un inmueble que reporta el Arrendatario. Pasa por los estados Reportada, Agendada y Atendida.
+class Incidencia {
+  - descripcion : Texto
+  - foto : Imagen [0..*]
+  - nivel : NivelDeIncidencia
+  - nota : Texto [0..*]
+  - estado : EstadoDeIncidencia
+  + reportar()
+  + clasificar()
+}
+
+' Reparacion: Visita en la que se repara una incidencia, con su fecha y su hora.
+class Reparacion {
+  - fecha : Fecha
+  - hora : Hora
+  - estado : EstadoDeReparacion
+  + programar()
+  + consultar()
+  + modificar()
+  + cancelar()
+}
+
+' EvidenciaDeReparacion: Prueba de que la reparación quedó solucionada. La envían el Administrador y el Arrendatario.
+class EvidenciaDeReparacion {
+  - foto : Imagen [1..*]
+  - descripcion : Texto
+  - fechaDeEnvio : Fecha
+  + registrar()
+}
+
+' Cobro: Renta que debe el Arrendatario en un mes. Su estado es Pagado, Pendiente o Vencido.
+class Cobro {
+  - estado : EstadoDeCobro
+  - fechaLimiteDePago : Fecha
+  + consultar()
+}
+
+' Pago: Cantidad que el Arrendatario paga por un cobro con la Pasarela de pago, en MXN o en USD.
+class Pago {
+  - monto : Dinero
+  - fechaDePago : Fecha
+  - moneda : Moneda
+  - metodoDePago : Texto
+  + realizar()
+}
+
+' Recibo: Documento digital que acredita un pago. Al Arrendatario le sirve para declarar impuestos.
+class Recibo {
+  - montoPagado : Dinero
+  - fechaDePago : Fecha
+  - nombreDeQuienPago : Texto
+  - nombreDeQuienRecibio : Texto
+  + consultar()
+}
+
+' RecordatorioDePago: Aviso por correo electrónico de un cobro Pendiente o Vencido.
+class RecordatorioDePago {
+  - fechaDeEnvio : Fecha
+  + enviar()
+}
+
+' Notificacion: Aviso que recibe un usuario por correo electrónico, en su apartado de la aplicación o en su dispositivo.
+class Notificacion {
+  - mensaje : Texto
+  - fechaDeEnvio : Fecha
+}
+
+' Cita: Visita a un inmueble que pide un Cliente potencial. Se confirma de forma automática.
+class Cita {
+  - dia : Fecha
+  - hora : Hora
+  - estado : EstadoDeCita
+  + registrar()
+  + cancelar()
+  + reagendar()
+}
+
+' ClientePotencial: Persona sin cuenta que consulta el catálogo y pide citas.
+class ClientePotencial {
+  - nombreCompleto : Texto
+  - correoElectronico : Texto
+  - telefono : Texto
+}
+
+Usuario <|-- Arrendatario
+Usuario <|-- Administrador
+Usuario <|-- EncargadaDeContratos
+Administrador "1" -- "0..*" Inmueble : Administra
+Administrador "1" -- "1..*" Horario : Tiene
+Arrendatario "1..*" -- "0..*" Contrato : Tiene
+EncargadaDeContratos "1" -- "0..*" Contrato : Prepara
+Contrato "0..*" -- "1" PlantillaDeContrato : Usa
+Contrato "0..*" -- "1" Inmueble : Arrienda
+Contrato "1" *-- "0..*" Firma
+Usuario "1" -- "0..*" Firma : Realiza
+Arrendatario "1" -- "0..*" Incidencia : Reporta
+Incidencia "0..*" -- "1" Inmueble : Afecta
+Reparacion "0..*" -- "1" Incidencia : Atiende
+Administrador "1" -- "0..*" Reparacion : Programa
+Reparacion "1" *-- "0..*" EvidenciaDeReparacion
+Usuario "1" -- "0..*" EvidenciaDeReparacion : Envia
+Arrendatario "1" -- "0..*" Cobro : Debe
+Pago "0..1" -- "1" Cobro : Cubre
+Pago "1" -- "1" Recibo : Genera
+Cobro "1" -- "0..*" RecordatorioDePago : Tiene
+Usuario "1" -- "0..*" Notificacion : Recibe
+ClientePotencial "1" -- "1..*" Cita : Solicita
+Inmueble "1" -- "0..*" Cita : Recibe
+Administrador "1" -- "0..*" Cita : Atiende
+@enduml

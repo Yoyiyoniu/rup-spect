@@ -1,0 +1,22 @@
+@startuml DS05_Consultar_recibos_Consulta_como_Administrador
+title SGI - Consultar recibos: Consulta como Administrador
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Recibos" as UI
+control "Control Recibos" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Ingresar a la consulta de recibos
+UI -> CTRL : obtenerRecibosRegistrados()
+CTRL -> BD : consultar recibos registrados
+BD --> CTRL : lista de recibos
+CTRL --> UI : lista de recibos
+UI --> Administrador : Mostrar recibos registrados
+Administrador -> UI : Seleccionar recibo
+UI -> CTRL : obtenerRecibo(id)
+CTRL -> BD : consultar recibo
+BD --> CTRL : datos del recibo
+CTRL --> UI : datos del recibo
+UI --> Administrador : Mostrar recibo seleccionado
+@enduml

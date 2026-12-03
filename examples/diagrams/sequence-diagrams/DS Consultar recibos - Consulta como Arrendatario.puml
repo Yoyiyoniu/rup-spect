@@ -1,0 +1,27 @@
+@startuml DS05_Consultar_recibos_Consulta_como_Arrendatario
+title SGI - Consultar recibos: Consulta como Arrendatario
+hide footbox
+autonumber
+actor Arrendatario
+boundary "Pantalla Recibos" as UI
+control "Control Recibos" as CTRL
+database "BD SGI" as BD
+
+Arrendatario -> UI : Ingresar a la consulta de recibos
+UI -> CTRL : obtenerRecibos(idDeArrendatario)
+CTRL -> BD : consultar recibos del arrendatario
+BD --> CTRL : lista de recibos
+alt Sin recibos
+  CTRL --> UI : sin recibos
+  UI --> Arrendatario : Informar que no hay recibos para consultar
+else Hay recibos
+  CTRL --> UI : lista de recibos
+  UI --> Arrendatario : Mostrar recibos de los pagos
+  Arrendatario -> UI : Seleccionar recibo
+  UI -> CTRL : obtenerRecibo(id)
+  CTRL -> BD : consultar recibo
+  BD --> CTRL : datos del recibo
+  CTRL --> UI : datos del recibo
+  UI --> Arrendatario : Mostrar monto, fecha de pago y nombres
+end
+@enduml

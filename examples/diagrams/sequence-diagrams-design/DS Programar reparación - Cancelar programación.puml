@@ -1,0 +1,24 @@
+@startuml DS08_Programar_reparacion_Cancelar_programacion
+title SGI - Programar reparación: Cancelar programación
+hide footbox
+autonumber
+actor Administrador
+actor Arrendatario
+boundary "Pantalla Reparaciones" as UI
+control "Control Reparaciones" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar reparación y "Cancelar"
+UI --> Administrador : Solicitar confirmación de la cancelación
+Administrador -> UI : Confirmar cancelación
+UI -> CTRL : cancelarReparacion(id)
+CTRL -> BD : cancelar reparación
+BD --> CTRL : OK
+CTRL -> BD : cambiar estado de la incidencia a Reportada
+BD --> CTRL : OK
+CTRL -> BD : insertar aviso al arrendatario
+BD --> CTRL : OK
+CTRL --> UI : reparación cancelada
+UI -> Arrendatario : Avisar la cancelación por correo y en la aplicación
+UI --> Administrador : "Reparación cancelada correctamente"
+@enduml

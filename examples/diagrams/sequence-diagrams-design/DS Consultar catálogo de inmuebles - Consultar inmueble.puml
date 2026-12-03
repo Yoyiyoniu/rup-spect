@@ -1,0 +1,16 @@
+@startuml DS04_Consultar_catalogo_de_inmuebles_Consultar_inmueble
+title SGI - Consultar catálogo de inmuebles: Consultar inmueble
+hide footbox
+autonumber
+actor "Cliente potencial" as Clientepotencial
+boundary "Pantalla Catálogo" as UI
+control "Control Catálogo" as CTRL
+database "BD SGI" as BD
+
+Clientepotencial -> UI : Seleccionar inmueble
+UI -> CTRL : obtenerDatosPublicos(id)
+CTRL -> BD : consultar datos públicos del inmueble
+BD --> CTRL : datos públicos del inmueble
+CTRL --> UI : datos públicos del inmueble
+UI --> Clientepotencial : Mostrar datos públicos del inmueble
+@enduml

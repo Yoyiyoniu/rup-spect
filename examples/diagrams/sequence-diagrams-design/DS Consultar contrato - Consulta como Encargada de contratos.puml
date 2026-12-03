@@ -1,0 +1,22 @@
+@startuml DS11_Consultar_contrato_Consulta_como_Encargada_de_contratos
+title SGI - Consultar contrato: Consulta como Encargada de contratos
+hide footbox
+autonumber
+actor "Encargada de contratos" as Encargadadecontratos
+boundary "Pantalla Contratos" as UI
+control "Control Consulta de Contratos" as CTRL
+database "BD SGI" as BD
+
+Encargadadecontratos -> UI : Ingresar a la sección de contratos
+UI -> CTRL : obtenerContratosRegistrados()
+CTRL -> BD : consultar contratos registrados
+BD --> CTRL : lista de contratos
+CTRL --> UI : lista de contratos
+UI --> Encargadadecontratos : Mostrar contratos registrados
+Encargadadecontratos -> UI : Seleccionar contrato
+UI -> CTRL : obtenerContrato(id)
+CTRL -> BD : consultar contrato
+BD --> CTRL : datos del contrato
+CTRL --> UI : datos del contrato
+UI --> Encargadadecontratos : Mostrar contrato seleccionado
+@enduml

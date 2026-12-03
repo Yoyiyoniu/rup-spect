@@ -1,0 +1,24 @@
+@startuml DS03_Atender_incidencia_Registrar_evidencia_de_la_reparacion
+title SGI - Atender incidencia: Registrar evidencia de la reparación
+hide footbox
+autonumber
+actor Administrador
+actor Arrendatario
+boundary "Pantalla Incidencias" as UI
+control "Control Incidencias" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Enviar evidencia de la reparación
+UI -> CTRL : registrarEvidencia(idReparacion, evidencia)
+CTRL -> BD : insertar evidencia del administrador
+BD --> CTRL : OK
+CTRL --> UI : evidencia registrada
+Arrendatario -> UI : Enviar evidencia de la reparación
+UI -> CTRL : registrarEvidencia(idReparacion, evidencia)
+CTRL -> BD : insertar evidencia del arrendatario
+BD --> CTRL : OK
+CTRL -> BD : cambiar estado de la incidencia a Atendida
+BD --> CTRL : OK
+CTRL --> UI : incidencia atendida
+UI --> Arrendatario : "Incidencia atendida"
+@enduml

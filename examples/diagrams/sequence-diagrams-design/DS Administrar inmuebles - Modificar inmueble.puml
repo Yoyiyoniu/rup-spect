@@ -1,0 +1,25 @@
+@startuml DS01_Administrar_inmuebles_Modificar_inmueble
+title SGI - Administrar inmuebles: Modificar inmueble
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Inmuebles" as UI
+control "Control Inmuebles" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar inmueble y "Modificar"
+UI -> CTRL : obtenerInmueble(id)
+CTRL -> BD : consultar inmueble
+BD --> CTRL : datos actuales
+CTRL --> UI : datos actuales
+UI --> Administrador : Mostrar datos actuales del inmueble
+Administrador -> UI : Proporcionar datos modificados
+UI -> CTRL : validarDatos(cambios)
+CTRL --> UI : datos válidos
+Administrador -> UI : Confirmar modificación
+UI -> CTRL : actualizarInmueble(id, cambios)
+CTRL -> BD : actualizar inmueble
+BD --> CTRL : OK
+CTRL --> UI : actualización exitosa
+UI --> Administrador : "Inmueble actualizado correctamente"
+@enduml

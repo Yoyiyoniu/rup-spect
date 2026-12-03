@@ -1,0 +1,34 @@
+@startuml
+title DD Sistema bibliotecario
+' Sistema bibliotecario: Registra libros, presta a usuarios universitarios vigentes, cobra multas por devoluciones tardías y consulta la vigencia al Sistema de Inscripción.
+!pragma layout smetana
+skinparam ranksep 90
+skinparam nodesep 20
+skinparam fontSize 10
+skinparam shadowing false
+skinparam linetype ortho
+
+node "Servidor de biblioteca" as Servidordebiblioteca <<processor>> {
+  ' Servidor de biblioteca: Ejecuta el sistema, guarda libros y préstamos, y valida al usuario antes de cada préstamo.
+  artifact "Sistema de Biblioteca" as SistemadeBiblioteca <<artifact>>
+  artifact "Base de datos de préstamos" as Basededatosdeprestamos <<artifact>>
+}
+
+node "Terminal del bibliotecario" as Terminaldelbibliotecario <<processor>> {
+  ' Terminal del bibliotecario: Permite registrar libros, prestarlos, consultar el catálogo y registrar pagos de multas.
+  artifact "Interfaz del bibliotecario" as Interfazdelbibliotecario <<artifact>>
+}
+
+node "Sistema de Inscripción" as SistemadeInscripcion <<processor>> {
+  ' Sistema de Inscripción: Sistema externo que confirma que el usuario está inscrito en el ciclo escolar vigente.
+  artifact "Servicio de consulta de usuarios" as Serviciodeconsultadeusuarios <<artifact>>
+}
+
+node "Lector de código de barras" as Lectordecodigodebarras <<device>> {
+  ' Lector de código de barras: Lee el número de inventario de los libros durante el registro y el préstamo.
+  artifact "Control del lector" as Controldellector <<artifact>>
+}
+Terminaldelbibliotecario -- Servidordebiblioteca : HTTPS
+Terminaldelbibliotecario -- Lectordecodigodebarras : USB
+Servidordebiblioteca -- SistemadeInscripcion : HTTPS/REST
+@enduml

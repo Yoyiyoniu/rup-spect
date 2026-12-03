@@ -1,0 +1,22 @@
+@startuml DS10_Solicitar_cita_Reagendar_cita
+title SGI - Solicitar cita: Reagendar cita
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Citas" as UI
+control "Control Citas" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Reagendar cita
+UI -> CTRL : obtenerDisponibilidad(idInmueble)
+CTRL -> BD : consultar horario del administrador
+BD --> CTRL : disponibilidad
+CTRL --> UI : disponibilidad
+UI --> Administrador : Mostrar días y horas disponibles
+Administrador -> UI : Seleccionar día y hora
+UI -> CTRL : reagendarCita(id, dia, hora)
+CTRL -> BD : actualizar cita
+BD --> CTRL : OK
+CTRL --> UI : cita reagendada
+UI --> Administrador : "Cita reagendada"
+@enduml

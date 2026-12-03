@@ -1,0 +1,42 @@
+@startuml DS08_Programar_reparacion_Programar_reparacion
+title SGI - Programar reparación: Programar reparación
+hide footbox
+autonumber
+actor Administrador
+actor Arrendatario
+boundary "Pantalla Reparaciones" as UI
+control "Control Reparaciones" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Ingresar a la programación de reparaciones
+UI -> CTRL : obtenerIncidenciasReportadas()
+CTRL -> BD : consultar incidencias con estado Reportada
+BD --> CTRL : lista de incidencias
+alt Sin incidencias reportadas
+  CTRL --> UI : sin incidencias
+  UI --> Administrador : Informar que no hay incidencias por programar
+else Hay incidencias reportadas
+  CTRL --> UI : lista de incidencias
+  UI --> Administrador : Mostrar incidencias reportadas
+  Administrador -> UI : Seleccionar incidencia
+  UI --> Administrador : Mostrar incidencia y solicitar fecha y hora
+  Administrador -> UI : Confirmar fecha y hora
+  UI -> CTRL : programarReparacion(idIncidencia, fecha, hora)
+  CTRL -> BD : consultar horario del administrador
+  BD --> CTRL : horario
+  alt Cruce de horarios
+    CTRL --> UI : cruce de horarios
+    UI --> Administrador : Informar el cruce de horarios
+  else Horario libre
+    CTRL -> BD : insertar reparación
+    BD --> CTRL : OK
+    CTRL -> BD : cambiar estado de la incidencia a Agendada
+    BD --> CTRL : OK
+    CTRL -> BD : insertar aviso al arrendatario
+    BD --> CTRL : OK
+    CTRL --> UI : reparación programada
+    UI -> Arrendatario : Avisar la reparación por correo y en la aplicación
+    UI --> Administrador : "Reparación programada correctamente"
+  end
+end
+@enduml

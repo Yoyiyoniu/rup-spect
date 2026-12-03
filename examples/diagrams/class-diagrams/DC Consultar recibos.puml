@@ -1,0 +1,16 @@
+@startuml
+title DC Consultar recibos
+hide circle
+hide empty members
+
+class PantallaRecibos <<boundary>>
+class ControlRecibos <<control>> {
+  obtenerRecibos(idDeArrendatario)
+  obtenerRecibo(id)
+  obtenerRecibosRegistrados()
+}
+class BDSGI <<entity>>
+
+PantallaRecibos "1" -- "1" ControlRecibos
+ControlRecibos "1" -- "1" BDSGI
+@enduml

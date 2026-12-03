@@ -1,0 +1,19 @@
+@startuml
+title DC Atender incidencia
+hide circle
+hide empty members
+
+class PantallaIncidencias <<boundary>>
+class ControlIncidencias <<control>> {
+  obtenerIncidencias()
+  filtrarIncidencias(filtro)
+  obtenerIncidencia(id)
+  cancelarActualizacion()
+  clasificarIncidencia(id, nivel, notas)
+  registrarEvidencia(idReparacion, evidencia)
+}
+class BDSGI <<entity>>
+
+PantallaIncidencias "1" -- "1" ControlIncidencias
+ControlIncidencias "1" -- "1" BDSGI
+@enduml

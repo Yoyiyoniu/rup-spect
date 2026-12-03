@@ -1,0 +1,17 @@
+@startuml
+title DC Consultar catálogo de inmuebles
+hide circle
+hide empty members
+
+class PantallaCatalogo <<boundary>>
+class ControlCatalogo <<control>> {
+  obtenerInmueblesDisponibles()
+  obtenerContactoInmobiliaria()
+  buscarInmuebles(filtros)
+  obtenerDatosPublicos(id)
+}
+class BDSGI <<entity>>
+
+PantallaCatalogo "1" -- "1" ControlCatalogo
+ControlCatalogo "1" -- "1" BDSGI
+@enduml

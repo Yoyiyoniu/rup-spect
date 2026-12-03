@@ -1,0 +1,46 @@
+@startuml DS04_Consultar_catalogo_de_inmuebles
+title SGI - Consultar catálogo de inmuebles
+hide footbox
+autonumber
+actor "Cliente potencial" as Clientepotencial
+boundary "Pantalla Catálogo" as UI
+control "Control Catálogo" as CTRL
+database "BD SGI" as BD
+
+Clientepotencial -> UI : Ingresar al catálogo de inmuebles
+UI -> CTRL : obtenerInmueblesDisponibles()
+CTRL -> BD : consultar inmuebles disponibles
+BD --> CTRL : lista de inmuebles disponibles
+alt Sin inmuebles disponibles
+  CTRL --> UI : sin inmuebles disponibles
+  UI --> Clientepotencial : Informar que no hay inmuebles disponibles
+else Hay inmuebles disponibles
+  CTRL --> UI : lista de inmuebles con datos del listado
+  UI -> CTRL : obtenerContactoInmobiliaria()
+  CTRL -> BD : consultar datos de contacto de la inmobiliaria
+  BD --> CTRL : teléfono, correo y dirección
+  CTRL --> UI : datos de contacto
+  UI --> Clientepotencial : Mostrar catálogo de inmuebles disponibles
+  ref over Clientepotencial, UI, CTRL : Buscar inmuebles
+  ref over Clientepotencial, UI, CTRL : Consultar inmueble
+end
+== Buscar inmuebles ==
+Clientepotencial -> UI : Buscar inmuebles con filtros
+UI -> CTRL : buscarInmuebles(filtros)
+CTRL -> BD : consultar inmuebles disponibles con filtros
+BD --> CTRL : inmuebles que cumplen los filtros
+alt Sin resultados
+  CTRL --> UI : sin resultados
+  UI --> Clientepotencial : Informar que no hay inmuebles con esos filtros
+else Hay resultados
+  CTRL --> UI : lista de inmuebles filtrada
+  UI --> Clientepotencial : Mostrar inmuebles que cumplen los filtros
+end
+== Consultar inmueble ==
+Clientepotencial -> UI : Seleccionar inmueble
+UI -> CTRL : obtenerDatosPublicos(id)
+CTRL -> BD : consultar datos públicos del inmueble
+BD --> CTRL : datos públicos del inmueble
+CTRL --> UI : datos públicos del inmueble
+UI --> Clientepotencial : Mostrar datos públicos del inmueble
+@enduml

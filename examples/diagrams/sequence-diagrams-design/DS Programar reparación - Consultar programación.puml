@@ -1,0 +1,22 @@
+@startuml DS08_Programar_reparacion_Consultar_programacion
+title SGI - Programar reparación: Consultar programación
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Reparaciones" as UI
+control "Control Reparaciones" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Ingresar a la consulta de programaciones
+UI -> CTRL : obtenerReparaciones()
+CTRL -> BD : consultar reparaciones agendadas
+BD --> CTRL : lista de reparaciones
+CTRL --> UI : lista de reparaciones
+UI --> Administrador : Mostrar reparaciones agendadas
+Administrador -> UI : Seleccionar reparación
+UI -> CTRL : obtenerReparacion(id)
+CTRL -> BD : consultar reparación
+BD --> CTRL : fecha, hora y estado
+CTRL --> UI : fecha, hora y estado
+UI --> Administrador : Mostrar fecha, hora y estado de la reparación
+@enduml

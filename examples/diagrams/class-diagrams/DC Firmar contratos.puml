@@ -1,0 +1,16 @@
+@startuml
+title DC Firmar contratos
+hide circle
+hide empty members
+
+class PantallaContratos <<boundary>>
+class ControlFirmadeContratos <<control>> {
+  obtenerContrato(id)
+  rechazarContrato(id)
+  registrarFirma(id, idDeUsuario)
+}
+class BDSGI <<entity>>
+
+PantallaContratos "1" -- "1" ControlFirmadeContratos
+ControlFirmadeContratos "1" -- "1" BDSGI
+@enduml

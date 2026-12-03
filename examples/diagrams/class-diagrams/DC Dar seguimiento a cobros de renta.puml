@@ -1,0 +1,16 @@
+@startuml
+title DC Dar seguimiento a cobros de renta
+hide circle
+hide empty members
+
+class PantallaCobros <<boundary>>
+class ControlCobros <<control>> {
+  obtenerCobros()
+  obtenerCobro(id)
+  enviarRecordatorio(idCobro)
+}
+class BDSGI <<entity>>
+
+PantallaCobros "1" -- "1" ControlCobros
+ControlCobros "1" -- "1" BDSGI
+@enduml

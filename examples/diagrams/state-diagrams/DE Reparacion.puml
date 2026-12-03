@@ -1,0 +1,13 @@
+@startuml
+title DE Reparacion
+hide empty description
+' Reparacion: Visita en la que se repara una incidencia. Queda Programada y puede cancelarse; al cancelarse, la incidencia vuelve a Reportada.
+
+state Programada
+state Cancelada
+
+[*] --> Programada
+Programada --> Programada : modificación de la reparación
+Programada --> Cancelada : cancelación de la reparación / cambiar la incidencia a Reportada
+Cancelada --> [*]
+@enduml

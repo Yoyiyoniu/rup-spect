@@ -1,0 +1,15 @@
+@startuml
+title DE Incidencia
+hide empty description
+' Incidencia: Falla de un inmueble que reporta el Arrendatario. Pasa de Reportada a Agendada y termina en Atendida, o vuelve a Reportada si se cancela la reparación.
+
+state Reportada
+state Agendada
+state Atendida
+
+[*] --> Reportada
+Reportada --> Agendada : programación de la reparación
+Agendada --> Atendida : envío de evidencia de la reparación [la reparación quedó solucionada]
+Agendada --> Reportada : cancelación de la reparación
+Atendida --> [*]
+@enduml

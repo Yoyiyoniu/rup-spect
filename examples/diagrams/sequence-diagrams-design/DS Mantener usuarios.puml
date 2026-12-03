@@ -1,0 +1,78 @@
+@startuml DS02_Mantener_usuarios
+title SGI - Mantener usuarios
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Usuarios" as UI
+control "Control Usuarios" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Ingresar a sección de usuarios
+UI -> CTRL : obtenerUsuarios()
+CTRL -> BD : consultar usuarios
+BD --> CTRL : lista de usuarios
+CTRL --> UI : lista de usuarios
+UI --> Administrador : Mostrar usuarios registrados y opciones
+== Registrar usuario ==
+Administrador -> UI : Seleccionar "Registrar usuario"
+UI --> Administrador : Solicitar datos del usuario
+Administrador -> UI : Proporcionar datos del usuario
+UI -> CTRL : validarDatos(usuario)
+alt Datos inválidos
+  CTRL --> UI : datos por corregir
+  UI --> Administrador : Indicar datos por corregir
+  Administrador -> UI : Corregir datos
+else Datos válidos
+  CTRL -> BD : consultar usuario por correo electrónico
+  BD --> CTRL : resultado de la búsqueda
+  alt Usuario duplicado
+    CTRL --> UI : registro duplicado
+    UI --> Administrador : Informar que el correo electrónico ya está registrado
+  else Correo nuevo
+    CTRL --> UI : datos válidos
+    UI --> Administrador : Solicitar confirmación del registro
+    alt Operación cancelada
+      Administrador -> UI : Cancelar operación
+      UI -> CTRL : cancelarOperacion()
+      CTRL --> UI : cambios descartados
+      UI --> Administrador : Mostrar usuarios registrados
+    else Registro confirmado
+      Administrador -> UI : Confirmar registro
+      UI -> CTRL : registrarUsuario(usuario)
+      CTRL -> BD : crear cuenta del usuario
+      BD --> CTRL : OK
+      CTRL --> UI : registro exitoso
+      UI --> Administrador : "Usuario registrado correctamente"
+    end
+  end
+end
+== Actualizar usuario ==
+Administrador -> UI : Seleccionar usuario y "Actualizar"
+UI -> CTRL : obtenerUsuario(id)
+CTRL -> BD : consultar usuario
+BD --> CTRL : datos actuales
+CTRL --> UI : datos actuales
+UI --> Administrador : Mostrar datos actuales del usuario
+Administrador -> UI : Proporcionar datos modificados
+UI -> CTRL : validarDatos(cambios)
+CTRL --> UI : datos válidos
+Administrador -> UI : Confirmar cambios
+UI -> CTRL : actualizarUsuario(id, cambios)
+CTRL -> BD : actualizar usuario
+BD --> CTRL : OK
+CTRL --> UI : actualización exitosa
+UI --> Administrador : "Usuario actualizado correctamente"
+== Desactivar usuario ==
+Administrador -> UI : Seleccionar usuario y "Desactivar"
+UI -> CTRL : obtenerUsuario(id)
+CTRL -> BD : consultar usuario
+BD --> CTRL : datos del usuario
+CTRL --> UI : datos del usuario
+UI --> Administrador : Mostrar datos del usuario y solicitar confirmación
+Administrador -> UI : Confirmar desactivación
+UI -> CTRL : desactivarUsuario(id)
+CTRL -> BD : marcar cuenta como inactiva
+BD --> CTRL : OK
+CTRL --> UI : desactivación exitosa
+UI --> Administrador : "Usuario desactivado correctamente"
+@enduml

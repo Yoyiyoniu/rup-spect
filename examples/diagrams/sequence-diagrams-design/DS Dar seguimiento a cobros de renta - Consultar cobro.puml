@@ -1,0 +1,31 @@
+@startuml DS06_Dar_seguimiento_a_cobros_de_renta_Consultar_cobro
+title SGI - Dar seguimiento a cobros de renta: Consultar cobro
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Cobros" as UI
+control "Control Cobros" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar "Consultar cobro"
+UI -> CTRL : obtenerCobros()
+CTRL -> BD : consultar cobros con su estado
+BD --> CTRL : lista de cobros
+alt Sin cobros registrados
+  CTRL --> UI : sin cobros
+  UI --> Administrador : Informar que no hay cobros registrados
+else Hay cobros
+  opt Cobro vencido
+    CTRL -> BD : marcar como vencidos los cobros sin pago tras la fecha límite
+    BD --> CTRL : OK
+  end
+  CTRL --> UI : lista de cobros
+  UI --> Administrador : Mostrar cobros con estado Pagado, Pendiente o Vencido
+  Administrador -> UI : Seleccionar cobro
+  UI -> CTRL : obtenerCobro(id)
+  CTRL -> BD : consultar cobro
+  BD --> CTRL : datos del cobro
+  CTRL --> UI : datos del cobro
+  UI --> Administrador : Mostrar estado, fecha límite y fecha de pago
+end
+@enduml

@@ -1,0 +1,42 @@
+@startuml DS01_Administrar_inmuebles_Registrar_inmueble
+title SGI - Administrar inmuebles: Registrar inmueble
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Inmuebles" as UI
+control "Control Inmuebles" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar "Registrar inmueble"
+UI --> Administrador : Solicitar datos del inmueble
+Administrador -> UI : Proporcionar datos del inmueble
+UI -> CTRL : validarDatos(inmueble)
+alt Datos inválidos
+  CTRL --> UI : datos por corregir
+  UI --> Administrador : Indicar datos por corregir
+  Administrador -> UI : Corregir datos
+else Datos válidos
+  CTRL -> BD : consultar inmueble por dirección y número interior
+  BD --> CTRL : resultado de la búsqueda
+  alt Inmueble duplicado
+    CTRL --> UI : registro duplicado
+    UI --> Administrador : Informar que el inmueble ya está registrado
+  else Inmueble nuevo
+    CTRL --> UI : datos válidos
+    UI --> Administrador : Solicitar confirmación del registro
+    alt Operación cancelada
+      Administrador -> UI : Cancelar operación
+      UI -> CTRL : cancelarOperacion()
+      CTRL --> UI : datos descartados
+      UI --> Administrador : Mostrar inmuebles registrados
+    else Registro confirmado
+      Administrador -> UI : Confirmar registro
+      UI -> CTRL : registrarInmueble(inmueble)
+      CTRL -> BD : insertar inmueble
+      BD --> CTRL : OK
+      CTRL --> UI : registro exitoso
+      UI --> Administrador : "Inmueble registrado correctamente"
+    end
+  end
+end
+@enduml

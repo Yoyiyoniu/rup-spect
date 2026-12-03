@@ -1,0 +1,20 @@
+@startuml
+title DC Programar reparación
+hide circle
+hide empty members
+
+class PantallaReparaciones <<boundary>>
+class ControlReparaciones <<control>> {
+  obtenerIncidenciasReportadas()
+  programarReparacion(idIncidencia, fecha, hora)
+  reportarIncidencia(descripcion, fotos)
+  obtenerReparaciones()
+  obtenerReparacion(id)
+  modificarReparacion(id, fecha, hora)
+  cancelarReparacion(id)
+}
+class BDSGI <<entity>>
+
+PantallaReparaciones "1" -- "1" ControlReparaciones
+ControlReparaciones "1" -- "1" BDSGI
+@enduml

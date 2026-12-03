@@ -1,0 +1,22 @@
+@startuml
+title DC Administrar inmuebles
+hide circle
+hide empty members
+
+class PantallaInmuebles <<boundary>>
+class ControlInmuebles <<control>> {
+  obtenerInmuebles()
+  validarDatos(inmueble)
+  cancelarOperacion()
+  registrarInmueble(inmueble)
+  obtenerInmueble(id)
+  validarDatos(cambios)
+  actualizarInmueble(id, cambios)
+  verificarContratoVigente(id)
+  eliminarInmueble(id)
+}
+class BDSGI <<entity>>
+
+PantallaInmuebles "1" -- "1" ControlInmuebles
+ControlInmuebles "1" -- "1" BDSGI
+@enduml

@@ -1,0 +1,22 @@
+@startuml DS02_Mantener_usuarios_Desactivar_usuario
+title SGI - Mantener usuarios: Desactivar usuario
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Usuarios" as UI
+control "Control Usuarios" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar usuario y "Desactivar"
+UI -> CTRL : obtenerUsuario(id)
+CTRL -> BD : consultar usuario
+BD --> CTRL : datos del usuario
+CTRL --> UI : datos del usuario
+UI --> Administrador : Mostrar datos del usuario y solicitar confirmación
+Administrador -> UI : Confirmar desactivación
+UI -> CTRL : desactivarUsuario(id)
+CTRL -> BD : marcar cuenta como inactiva
+BD --> CTRL : OK
+CTRL --> UI : desactivación exitosa
+UI --> Administrador : "Usuario desactivado correctamente"
+@enduml

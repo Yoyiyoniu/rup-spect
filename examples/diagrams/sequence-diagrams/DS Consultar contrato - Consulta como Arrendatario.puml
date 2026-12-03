@@ -1,0 +1,27 @@
+@startuml DS11_Consultar_contrato_Consulta_como_Arrendatario
+title SGI - Consultar contrato: Consulta como Arrendatario
+hide footbox
+autonumber
+actor Arrendatario
+boundary "Pantalla Contratos" as UI
+control "Control Consulta de Contratos" as CTRL
+database "BD SGI" as BD
+
+Arrendatario -> UI : Ingresar a la sección de contratos
+UI -> CTRL : obtenerContratos(idDeArrendatario)
+CTRL -> BD : consultar contratos del arrendatario
+BD --> CTRL : lista de contratos
+CTRL --> UI : lista de contratos
+UI --> Arrendatario : Mostrar contratos del arrendatario
+alt Consulta cancelada
+  Arrendatario -> UI : Cancelar consulta
+  UI --> Arrendatario : Mostrar de nuevo los contratos
+else Contrato seleccionado
+  Arrendatario -> UI : Seleccionar contrato
+  UI -> CTRL : obtenerContrato(id)
+  CTRL -> BD : consultar contrato
+  BD --> CTRL : datos del contrato
+  CTRL --> UI : datos del contrato
+  UI --> Arrendatario : Mostrar contrato seleccionado
+end
+@enduml

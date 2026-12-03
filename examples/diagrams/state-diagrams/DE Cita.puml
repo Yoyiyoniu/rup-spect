@@ -1,0 +1,13 @@
+@startuml
+title DE Cita
+hide empty description
+' Cita: Visita a un inmueble que pide un Cliente potencial. Se confirma de forma automática y puede cancelarse.
+
+state Confirmada
+state Cancelada
+
+[*] --> Confirmada : solicitud de cita
+Confirmada --> Confirmada : reagendación de la cita
+Confirmada --> Cancelada : cancelación de la cita
+Cancelada --> [*]
+@enduml

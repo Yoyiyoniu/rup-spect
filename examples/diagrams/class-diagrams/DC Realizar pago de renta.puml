@@ -1,0 +1,16 @@
+@startuml
+title DC Realizar pago de renta
+hide circle
+hide empty members
+
+class PantallaPagos <<boundary>>
+class ControlPagos <<control>> {
+  obtenerPagoPendiente(idDeArrendatario)
+  salirDelPago(idCobro)
+  procesarPago(idCobro, datosDePago)
+}
+class BDSGI <<entity>>
+
+PantallaPagos "1" -- "1" ControlPagos
+ControlPagos "1" -- "1" BDSGI
+@enduml

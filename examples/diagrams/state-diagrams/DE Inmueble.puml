@@ -1,0 +1,12 @@
+@startuml
+title DE Inmueble
+hide empty description
+' Inmueble: Vivienda que la inmobiliaria publica y renta. Está Disponible mientras tiene espacios libres y pasa a NoDisponible cuando se llena.
+
+state Disponible
+state NoDisponible
+
+[*] --> Disponible
+Disponible --> NoDisponible : ocupación total del inmueble
+NoDisponible --> [*]
+@enduml

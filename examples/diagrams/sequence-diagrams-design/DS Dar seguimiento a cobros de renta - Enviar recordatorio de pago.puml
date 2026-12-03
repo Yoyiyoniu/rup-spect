@@ -1,0 +1,20 @@
+@startuml DS06_Dar_seguimiento_a_cobros_de_renta_Enviar_recordatorio_de_pago
+title SGI - Dar seguimiento a cobros de renta: Enviar recordatorio de pago
+hide footbox
+autonumber
+actor Administrador
+actor Arrendatario
+boundary "Pantalla Cobros" as UI
+control "Control Cobros" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Solicitar enviar recordatorio
+UI --> Administrador : Mostrar datos del cobro y del arrendatario
+Administrador -> UI : Confirmar envío
+UI -> CTRL : enviarRecordatorio(idCobro)
+CTRL -> BD : registrar envío del recordatorio
+BD --> CTRL : OK
+CTRL --> UI : recordatorio enviado
+UI -> Arrendatario : Enviar recordatorio de pago por correo electrónico
+UI --> Administrador : "Recordatorio enviado correctamente"
+@enduml

@@ -1,0 +1,27 @@
+@startuml DS01_Administrar_inmuebles_Eliminar_inmueble
+title SGI - Administrar inmuebles: Eliminar inmueble
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Inmuebles" as UI
+control "Control Inmuebles" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar inmueble y "Eliminar"
+UI -> CTRL : verificarContratoVigente(id)
+CTRL -> BD : consultar contrato vigente del inmueble
+BD --> CTRL : resultado de la consulta
+alt Inmueble con contrato vigente
+  CTRL --> UI : contrato vigente
+  UI --> Administrador : Informar que el inmueble tiene un contrato vigente
+else Sin contrato vigente
+  CTRL --> UI : sin contrato vigente
+  UI --> Administrador : Solicitar confirmación de la eliminación
+  Administrador -> UI : Confirmar eliminación
+  UI -> CTRL : eliminarInmueble(id)
+  CTRL -> BD : eliminar inmueble
+  BD --> CTRL : OK
+  CTRL --> UI : eliminación exitosa
+  UI --> Administrador : "Inmueble eliminado correctamente"
+end
+@enduml

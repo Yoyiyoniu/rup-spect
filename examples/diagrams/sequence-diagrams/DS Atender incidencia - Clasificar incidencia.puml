@@ -1,0 +1,53 @@
+@startuml DS03_Atender_incidencia_Clasificar_incidencia
+title SGI - Atender incidencia: Clasificar incidencia
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Incidencias" as UI
+control "Control Incidencias" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Seleccionar "Clasificar incidencia"
+UI -> CTRL : obtenerIncidencias()
+CTRL -> BD : consultar incidencias ordenadas por nivel
+BD --> CTRL : lista de incidencias
+alt Sin incidencias
+  CTRL --> UI : sin incidencias
+  UI --> Administrador : Informar que no hay incidencias por atender
+else Hay incidencias
+  CTRL --> UI : lista de incidencias
+  UI --> Administrador : Mostrar incidencias, primero Prioritario y después Común
+  opt Búsqueda sin resultados
+    Administrador -> UI : Filtrar incidencias
+    UI -> CTRL : filtrarIncidencias(filtro)
+    CTRL -> BD : consultar incidencias con el filtro
+    BD --> CTRL : sin coincidencias
+    CTRL --> UI : sin resultados
+    UI --> Administrador : Informar que no hay resultados y ofrecer eliminar los filtros
+  end
+  Administrador -> UI : Seleccionar incidencia
+  UI -> CTRL : obtenerIncidencia(id)
+  CTRL -> BD : consultar incidencia
+  BD --> CTRL : descripción y fotos
+  CTRL --> UI : descripción y fotos
+  UI --> Administrador : Mostrar descripción y fotos y solicitar nivel y notas
+  Administrador -> UI : Proporcionar nivel y notas
+  alt Actualización cancelada
+    Administrador -> UI : Cancelar actualización
+    UI -> CTRL : cancelarActualizacion()
+    CTRL --> UI : datos descartados
+    UI --> Administrador : Mostrar incidencias
+  else Clasificación enviada
+    UI -> CTRL : clasificarIncidencia(id, nivel, notas)
+    alt Campos vacíos
+      CTRL --> UI : datos faltantes
+      UI --> Administrador : Indicar los datos que faltan
+    else Datos completos
+      CTRL -> BD : actualizar clasificación de la incidencia
+      BD --> CTRL : OK
+      CTRL --> UI : incidencia actualizada
+      UI --> Administrador : "Incidencia actualizada correctamente"
+    end
+  end
+end
+@enduml

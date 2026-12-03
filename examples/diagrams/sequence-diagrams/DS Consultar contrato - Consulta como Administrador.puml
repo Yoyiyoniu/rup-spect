@@ -1,0 +1,22 @@
+@startuml DS11_Consultar_contrato_Consulta_como_Administrador
+title SGI - Consultar contrato: Consulta como Administrador
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Contratos" as UI
+control "Control Consulta de Contratos" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Ingresar a la sección de contratos
+UI -> CTRL : obtenerContratosRegistrados()
+CTRL -> BD : consultar contratos registrados
+BD --> CTRL : lista de contratos
+CTRL --> UI : lista de contratos
+UI --> Administrador : Mostrar contratos registrados
+Administrador -> UI : Seleccionar contrato
+UI -> CTRL : obtenerContrato(id)
+CTRL -> BD : consultar contrato
+BD --> CTRL : datos del contrato
+CTRL --> UI : datos del contrato
+UI --> Administrador : Mostrar contrato seleccionado
+@enduml

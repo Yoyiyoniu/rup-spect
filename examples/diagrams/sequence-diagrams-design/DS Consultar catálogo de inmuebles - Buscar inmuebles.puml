@@ -1,0 +1,21 @@
+@startuml DS04_Consultar_catalogo_de_inmuebles_Buscar_inmuebles
+title SGI - Consultar catálogo de inmuebles: Buscar inmuebles
+hide footbox
+autonumber
+actor "Cliente potencial" as Clientepotencial
+boundary "Pantalla Catálogo" as UI
+control "Control Catálogo" as CTRL
+database "BD SGI" as BD
+
+Clientepotencial -> UI : Buscar inmuebles con filtros
+UI -> CTRL : buscarInmuebles(filtros)
+CTRL -> BD : consultar inmuebles disponibles con filtros
+BD --> CTRL : inmuebles que cumplen los filtros
+alt Sin resultados
+  CTRL --> UI : sin resultados
+  UI --> Clientepotencial : Informar que no hay inmuebles con esos filtros
+else Hay resultados
+  CTRL --> UI : lista de inmuebles filtrada
+  UI --> Clientepotencial : Mostrar inmuebles que cumplen los filtros
+end
+@enduml

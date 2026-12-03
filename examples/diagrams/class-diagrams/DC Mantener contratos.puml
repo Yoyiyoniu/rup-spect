@@ -1,0 +1,20 @@
+@startuml
+title DC Mantener contratos
+hide circle
+hide empty members
+
+class PantallaGestiondeContratos <<boundary>>
+class ControlGestiondeContratos <<control>> {
+  registrarPlantilla(archivo)
+  buscarArrendatario(nombreCompleto)
+  asignarContrato(datos, idsDeArrendatario)
+  generarIdDeContrato()
+  editarContrato(id, cambios)
+  renovarContrato(id)
+  darDeBajaContrato(id)
+}
+class BDSGI <<entity>>
+
+PantallaGestiondeContratos "1" -- "1" ControlGestiondeContratos
+ControlGestiondeContratos "1" -- "1" BDSGI
+@enduml

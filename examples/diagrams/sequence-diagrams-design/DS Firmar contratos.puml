@@ -1,0 +1,51 @@
+@startuml DS07_Firmar_contratos
+title SGI - Firmar contratos
+hide footbox
+autonumber
+actor Arrendatario
+actor "Servicio de firma electrónica" as Serviciodefirmaelectronica <<sistema>>
+actor Administrador
+boundary "Pantalla Contratos" as UI
+control "Control Firma de Contratos" as CTRL
+database "BD SGI" as BD
+
+Arrendatario -> UI : Ingresar al contrato asignado
+UI -> CTRL : obtenerContrato(id)
+CTRL -> BD : consultar contrato con datos autocompletados
+BD --> CTRL : datos del contrato
+CTRL --> UI : datos del contrato
+UI --> Arrendatario : Mostrar contrato con datos autocompletados
+alt Contrato rechazado
+  Arrendatario -> UI : Rechazar contrato o pedir cambios
+  UI -> CTRL : rechazarContrato(id)
+  CTRL -> BD : cambiar estado del contrato a cancelado
+  BD --> CTRL : OK
+  CTRL --> UI : contrato cancelado
+  UI --> Arrendatario : "Contrato cancelado"
+else Contrato firmado
+  Arrendatario -> UI : Firmar contrato
+  UI -> CTRL : registrarFirma(id, idDeUsuario)
+  CTRL -> Serviciodefirmaelectronica : solicitarFirma(contrato, idDeUsuario)
+  Serviciodefirmaelectronica --> CTRL : confirmación de firma
+  CTRL -> BD : insertar firma del arrendatario
+  BD --> CTRL : OK
+  CTRL --> UI : firma registrada
+  UI --> Arrendatario : "Firma registrada correctamente"
+  Administrador -> UI : Firmar contrato
+  UI -> CTRL : registrarFirma(id, idDeUsuario)
+  CTRL -> Serviciodefirmaelectronica : solicitarFirma(contrato, idDeUsuario)
+  Serviciodefirmaelectronica --> CTRL : confirmación de firma
+  CTRL -> BD : insertar firma del administrador
+  BD --> CTRL : OK
+  CTRL -> BD : cambiar estado del contrato a vigente
+  BD --> CTRL : OK
+  CTRL -> BD : actualizar ocupación del inmueble
+  BD --> CTRL : espacios libres
+  opt Inmueble lleno
+    CTRL -> BD : cambiar condición del inmueble a no disponible
+    BD --> CTRL : OK
+  end
+  CTRL --> UI : contrato vigente
+  UI --> Administrador : "Contrato vigente"
+end
+@enduml

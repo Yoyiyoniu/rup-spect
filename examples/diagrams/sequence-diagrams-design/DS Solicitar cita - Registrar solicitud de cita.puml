@@ -1,0 +1,34 @@
+@startuml DS10_Solicitar_cita_Registrar_solicitud_de_cita
+title SGI - Solicitar cita: Registrar solicitud de cita
+hide footbox
+autonumber
+actor "Cliente potencial" as Clientepotencial
+boundary "Pantalla Citas" as UI
+control "Control Citas" as CTRL
+database "BD SGI" as BD
+
+Clientepotencial -> UI : Solicitar cita para el inmueble
+UI -> CTRL : obtenerDisponibilidad(idInmueble)
+CTRL -> BD : consultar horario del administrador
+BD --> CTRL : disponibilidad
+CTRL --> UI : disponibilidad
+UI --> Clientepotencial : Mostrar disponibilidad y solicitar datos de la cita
+Clientepotencial -> UI : Proporcionar datos de la cita
+alt Solicitud cancelada
+  Clientepotencial -> UI : Cancelar solicitud
+  UI --> Clientepotencial : Informar que la solicitud se canceló
+else Solicitud enviada
+  Clientepotencial -> UI : Enviar solicitud
+  UI -> CTRL : registrarCita(idInmueble, datosDeLaCita)
+  alt Datos incompletos
+    CTRL --> UI : datos por corregir
+    UI --> Clientepotencial : Indicar datos por corregir
+  else Datos válidos
+    CTRL -> BD : insertar cita confirmada
+    BD --> CTRL : OK
+    CTRL --> UI : cita confirmada
+    UI --> Clientepotencial : "Cita confirmada"
+    UI -> Clientepotencial : Enviar correo de confirmación
+  end
+end
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+title DE Usuario
+hide empty description
+' Usuario: Cuenta de un usuario del sistema. Está Activa hasta que el Administrador la desactiva.
+
+state Activa
+state Inactiva
+
+[*] --> Activa
+Activa --> Inactiva : desactivación de la cuenta
+Inactiva --> [*]
+@enduml

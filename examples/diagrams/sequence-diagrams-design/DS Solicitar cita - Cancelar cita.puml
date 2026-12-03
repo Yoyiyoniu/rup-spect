@@ -1,0 +1,16 @@
+@startuml DS10_Solicitar_cita_Cancelar_cita
+title SGI - Solicitar cita: Cancelar cita
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Citas" as UI
+control "Control Citas" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Cancelar cita confirmada
+UI -> CTRL : cancelarCita(id)
+CTRL -> BD : registrar cancelación de la cita
+BD --> CTRL : OK
+CTRL --> UI : cita cancelada
+UI --> Administrador : "Cita cancelada"
+@enduml

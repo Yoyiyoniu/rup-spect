@@ -1,0 +1,90 @@
+@startuml DS01_Administrar_inmuebles
+title SGI - Administrar inmuebles
+hide footbox
+autonumber
+actor Administrador
+boundary "Pantalla Inmuebles" as UI
+control "Control Inmuebles" as CTRL
+database "BD SGI" as BD
+
+Administrador -> UI : Ingresar a sección de inmuebles
+UI -> CTRL : obtenerInmuebles()
+CTRL -> BD : consultar inmuebles
+BD --> CTRL : lista de inmuebles
+CTRL --> UI : lista de inmuebles
+UI --> Administrador : Mostrar inmuebles registrados y opciones
+== Registrar inmueble ==
+Administrador -> UI : Seleccionar "Registrar inmueble"
+UI --> Administrador : Solicitar datos del inmueble
+Administrador -> UI : Proporcionar datos del inmueble
+UI -> CTRL : validarDatos(inmueble)
+alt Datos inválidos
+  CTRL --> UI : datos por corregir
+  UI --> Administrador : Indicar datos por corregir
+  Administrador -> UI : Corregir datos
+else Datos válidos
+  CTRL -> BD : consultar inmueble por dirección y número interior
+  BD --> CTRL : resultado de la búsqueda
+  alt Inmueble duplicado
+    CTRL --> UI : registro duplicado
+    UI --> Administrador : Informar que el inmueble ya está registrado
+  else Inmueble nuevo
+    CTRL --> UI : datos válidos
+    UI --> Administrador : Solicitar confirmación del registro
+    alt Operación cancelada
+      Administrador -> UI : Cancelar operación
+      UI -> CTRL : cancelarOperacion()
+      CTRL --> UI : datos descartados
+      UI --> Administrador : Mostrar inmuebles registrados
+    else Registro confirmado
+      Administrador -> UI : Confirmar registro
+      UI -> CTRL : registrarInmueble(inmueble)
+      CTRL -> BD : insertar inmueble
+      BD --> CTRL : OK
+      CTRL --> UI : registro exitoso
+      UI --> Administrador : "Inmueble registrado correctamente"
+    end
+  end
+end
+== Consultar inmueble ==
+Administrador -> UI : Seleccionar inmueble del listado
+UI -> CTRL : obtenerInmueble(id)
+CTRL -> BD : consultar inmueble
+BD --> CTRL : datos del inmueble
+CTRL --> UI : datos del inmueble
+UI --> Administrador : Mostrar datos, estado de arrendamiento y capacidad de personas
+== Modificar inmueble ==
+Administrador -> UI : Seleccionar inmueble y "Modificar"
+UI -> CTRL : obtenerInmueble(id)
+CTRL -> BD : consultar inmueble
+BD --> CTRL : datos actuales
+CTRL --> UI : datos actuales
+UI --> Administrador : Mostrar datos actuales del inmueble
+Administrador -> UI : Proporcionar datos modificados
+UI -> CTRL : validarDatos(cambios)
+CTRL --> UI : datos válidos
+Administrador -> UI : Confirmar modificación
+UI -> CTRL : actualizarInmueble(id, cambios)
+CTRL -> BD : actualizar inmueble
+BD --> CTRL : OK
+CTRL --> UI : actualización exitosa
+UI --> Administrador : "Inmueble actualizado correctamente"
+== Eliminar inmueble ==
+Administrador -> UI : Seleccionar inmueble y "Eliminar"
+UI -> CTRL : verificarContratoVigente(id)
+CTRL -> BD : consultar contrato vigente del inmueble
+BD --> CTRL : resultado de la consulta
+alt Inmueble con contrato vigente
+  CTRL --> UI : contrato vigente
+  UI --> Administrador : Informar que el inmueble tiene un contrato vigente
+else Sin contrato vigente
+  CTRL --> UI : sin contrato vigente
+  UI --> Administrador : Solicitar confirmación de la eliminación
+  Administrador -> UI : Confirmar eliminación
+  UI -> CTRL : eliminarInmueble(id)
+  CTRL -> BD : eliminar inmueble
+  BD --> CTRL : OK
+  CTRL --> UI : eliminación exitosa
+  UI --> Administrador : "Inmueble eliminado correctamente"
+end
+@enduml

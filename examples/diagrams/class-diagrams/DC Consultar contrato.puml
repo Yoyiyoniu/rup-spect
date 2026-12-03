@@ -1,0 +1,16 @@
+@startuml
+title DC Consultar contrato
+hide circle
+hide empty members
+
+class PantallaContratos <<boundary>>
+class ControlConsultadeContratos <<control>> {
+  obtenerContratos(idDeArrendatario)
+  obtenerContrato(id)
+  obtenerContratosRegistrados()
+}
+class BDSGI <<entity>>
+
+PantallaContratos "1" -- "1" ControlConsultadeContratos
+ControlConsultadeContratos "1" -- "1" BDSGI
+@enduml

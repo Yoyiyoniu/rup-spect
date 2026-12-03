@@ -1,0 +1,22 @@
+@startuml DS08_Programar_reparacion_Reportar_incidencia
+title SGI - Programar reparación: Reportar incidencia
+hide footbox
+autonumber
+actor Arrendatario
+actor Administrador
+boundary "Pantalla Reparaciones" as UI
+control "Control Reparaciones" as CTRL
+database "BD SGI" as BD
+
+Arrendatario -> UI : Reportar incidencia
+UI --> Arrendatario : Solicitar descripción y fotos
+Arrendatario -> UI : Proporcionar descripción y fotos
+UI -> CTRL : reportarIncidencia(descripcion, fotos)
+CTRL -> BD : insertar incidencia con estado Reportada
+BD --> CTRL : OK
+CTRL -> BD : insertar aviso de nueva incidencia
+BD --> CTRL : OK
+CTRL --> UI : incidencia reportada
+UI --> Arrendatario : "Incidencia reportada correctamente"
+UI -> Administrador : Notificar la nueva incidencia
+@enduml
