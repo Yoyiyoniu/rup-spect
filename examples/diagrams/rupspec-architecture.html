@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUPSpec Architecture</title>
+<style>
+:root {
+  --bg: #f9fafb;
+  --text: #1f2937;
+  --accent: #3b82f6;
+  --border: #e5e7eb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: sans-serif; }
+.canvas { padding: 20px; }
+</style>
+</head>
+<body>
+<div class="canvas" style="background: #f3f4f6; padding: 40px; border: 1px solid #d1d5db; border-radius: 8px;">
+<h1 style="font-size: 24px; margin-bottom: 20px;">RUPSpec Architecture Diagram</h1>
+
+<div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #e5e7eb;">
+<h2 style="margin-top: 0;"> Components </h2>
+
+<p><strong>Project Root:</strong> /home/yoyoz/dev/rub-spect</p>
+<ul>
+<li><code>bin/rupspec</code> - CLI entry point</li>
+<li><code>dist/src/cli.js</code> - Compiled CLI</li>
+<li><code>src/</code> - TypeScript source</li>
+<li><code>skills/rup-*/</code> - Document generation skills</li>
+</ul>
+
+<p><strong>New Project Structure (after rupspec init):</strong></p>
+<ul>
+<li><code>rup/config.yaml</code> - Workspace config</li>
+<li><code>rup/flows/rup-lite.yaml</code> - Workflow definition</li>
+<li><code>rup/artifacts/</code> - Official artifacts</li>
+<li><code>rup/templates/</code> - Document templates</li>
+<li><code>rup/scripts/rup-*/</code> - Generator scripts (copied on init)</li>
+<li><code>rup/changes/</code> - Change proposals</li>
+</ul>
+
+<p><strong>Flow:</strong></p>
+<ol>
+<li>User runs <code>rupspec init</code></li>
+<li>CLI creates rup/ workspace with all templates</li>
+<li>Scripts for skills are copied to rup/scripts/</li>
+<li>User creates change with <code>rupspec new change &lt;id&gt;</code></li>
+<li>Agent skills run via <code>rupspec instructions</code>, <code>rupspec validate</code>, <code>rupspec apply</code></li>
+<li>Python scripts generate documents in docs/fuentes/</li>
+</ol>
+
+<p><strong>CLI Commands:</strong></p>
+<div style="background: #f8f9fa; padding: 10px; border-radius: 4px; font-family: monospace;">
+rupspec init<br/>
+rupspec list<br/>
+rupspec validate<br/>
+rupspec new change &lt;id&gt;<br/>
+rupspec status &lt;id&gt;<br/>
+rupspec apply &lt;id&gt; --approved<br/>
+rupspec task &lt;id&gt; &lt;taskId&gt; --done<br/>
+rupspec archive &lt;id&gt;<br/>
+rupspec agent install &lt;agent&gt; (opencode|claude-code)<br/>
+</div>
+</div>
+
+<div style="margin-top: 20px; background: white; padding: 20px; border-radius: 6px; border: 1px solid #e5e7eb;">
+<h2>Stack Components</h2>
+<p><strong>Runtime:</strong> Node.js 22+ with TypeScript compiler</p>
+<p><strong>CLI Framework:</strong> Commander</p>
+<p><strong>Document Generation:</strong> Python 3.11+ with python-docx</p>
+<p><strong>Agent Integration:</strong> OpenCode / Claude Code skills</p>
+</div>
+
+<div style="margin-top: 20px; background: white; padding: 20px; border-radius: 6px; border: 1px solid #e5e7eb;">
+<h2>Skills</h2>
+<ul>
+<li>rup-caso-de-uso (.docx)</li>
+<li>rup-diagrama-dominio (.puml)</li>
+<li>rup-diagrama-secuencias (.puml)</li>
+<li>rup-diagrama-secuencias-diseno (.puml)</li>
+<li>rup-diagrama-estados (.puml)</li>
+<li>rup-diagrama-paquetes (.puml)</li>
+<li>rup-diagrama-despliegue (.puml)</li>
+<li>rup-especificacion-suplementaria (.docx)</li>
+<li>rup-glosario (.odt)</li>
+</ul>
+</div>
+
+<div style="margin-top: 20px; background: white; padding: 20px; border-radius: 6px; border: 1px solid #e5e7eb;">
+<h2>Examples</h2>
+<p><code>examples/diagrams/</code> contains SGPM diagram examples:</p>
+<ul>
+<li>state-diagrams/ (DE_*.puml)</li>
+<li>sequence-diagrams/ (DS_*.puml)</li>
+<li>class-diagrams/ (DC_*.puml)</li>
+<li>package-diagrams/ (DP_*.puml)</li>
+<li>deployment-diagrams/ (DD_*.puml)</li>
+</ul>
+</div>
+
+</div>
+</body>
+</html>
