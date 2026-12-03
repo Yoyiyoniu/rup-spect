@@ -1,6 +1,6 @@
 ---
 name: rupspec-apply
-description: Flujo apply de RUPSpec
+description: Implementa un cambio RUPSpec aprobado y registra sus tareas.
 rupspec-version: 0.1.0
 ---
 

@@ -111,6 +111,8 @@ When you run `rupspec agent install opencode`, the following skills are created:
 | `/rupspec:archive` | Archive a completed change |
 | `/rupspec:explore` | Read and ask questions (no changes) |
 
+**Claude Code**: `rupspec agent install claude-code` installs the same skills in `.claude/skills/`. Invoke them with a hyphen: `/rupspec-propose add-uc01`. Claude only runs `/rupspec-apply` and `/rupspec-archive` when you type them yourself. `.claude/CLAUDE.md` imports this file.
+
 **Usage in chat**:
 ```
 /rupspec:propose add-dark-mode

@@ -1,6 +1,6 @@
 ---
 name: rupspec-archive
-description: Flujo archive de RUPSpec
+description: Archiva un cambio RUPSpec completo y validado.
 rupspec-version: 0.1.0
 ---
 

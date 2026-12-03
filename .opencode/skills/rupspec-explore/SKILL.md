@@ -1,6 +1,6 @@
 ---
 name: rupspec-explore
-description: Flujo explore de RUPSpec
+description: Explora artefactos y cambios RUPSpec sin editar nada. Úsala para leer el estado o responder preguntas sobre un cambio RUP.
 rupspec-version: 0.1.0
 ---
 

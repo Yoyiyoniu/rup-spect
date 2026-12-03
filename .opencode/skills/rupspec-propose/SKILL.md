@@ -1,6 +1,6 @@
 ---
 name: rupspec-propose
-description: Flujo propose de RUPSpec
+description: Planea un cambio RUPSpec (sólo propuesta, sin implementar). Úsala cuando el usuario pida proponer o planear un cambio RUP.
 rupspec-version: 0.1.0
 ---
 
