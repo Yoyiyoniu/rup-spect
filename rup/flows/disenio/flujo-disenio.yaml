@@ -1,0 +1,72 @@
+version: 1
+name: flujo-disenio
+artifacts:
+  - id: proposal
+    path: proposal.md
+    requires: []
+    instruction: Describe el propósito, alcance y artefactos RUP afectados.
+  - id: deltas
+    path: deltas/
+    requires:
+      - proposal
+    instruction: Declara requisitos ADDED, MODIFIED o REMOVED con escenarios verificables.
+  - id: traceability
+    path: traceability.yaml
+    requires:
+      - proposal
+      - deltas
+    instruction: Registra vínculos, procedencia y pendientes sin inventar datos.
+  - id: tasks
+    path: tasks.md
+    requires:
+      - deltas
+      - traceability
+    instruction: Escribe tareas numeradas con verificación observable.
+  - id: casos-de-uso-diseno
+    path: casos-de-uso-diseno/
+    requires:
+      - proposal
+      - deltas
+    instruction: Especifica casos de uso de diseño considerando la arquitectura.
+  - id: diagrama-clases
+    path: diagrama-clases/
+    requires:
+      - casos-de-uso-diseno
+    instruction: Crea diagrama de clases de diseño con clases, atributos y métodos.
+  - id: diagrama-secuencia-diseno
+    path: diagrama-secuencia-diseno/
+    requires:
+      - casos-de-uso-diseno
+      - diagrama-clases
+    instruction: Crea diagramas de secuencia para diseño con componentes y mensajería.
+  - id: diagrama-paquetes
+    path: diagrama-paquetes/
+    requires:
+      - diagrama-clases
+    instruction: Crea diagrama de paquetes para organización del sistema.
+  - id: diagrama-despliegue
+    path: diagrama-despliegue/
+    requires:
+      - diagrama-secuencia-diseno
+    instruction: Crea diagrama de despliegue para arquitectura física.
+artifactTypes:
+  - id: vision
+    template: ../comunes/vision.md
+    requires: []
+    required: false
+  - id: glossary
+    template: ../comunes/glossary.md
+    requires: []
+    required: false
+  - id: supplementary
+    template: ../comunes/supplementary.md
+    requires: []
+    required: false
+apply:
+  requires:
+    - tasks
+    - casos-de-uso-diseno
+    - diagrama-clases
+    - diagrama-secuencia-diseno
+    - diagrama-paquetes
+    - diagrama-despliegue

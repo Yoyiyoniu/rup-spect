@@ -1,5 +1,5 @@
 version: 1
-name: rup-lite
+name: comunes
 artifacts:
   - id: proposal
     path: proposal.md
@@ -27,11 +27,6 @@ artifactTypes:
     template: vision.md
     requires: []
     required: false
-  - id: use-case
-    template: use-case.md
-    requires:
-      - vision
-    required: true
   - id: glossary
     template: glossary.md
     requires: []
@@ -40,16 +35,6 @@ artifactTypes:
     template: supplementary.md
     requires: []
     required: false
-  - id: analysis
-    template: analysis.md
-    requires:
-      - use-case
-    required: true
-  - id: design
-    template: design.md
-    requires:
-      - analysis
-    required: true
 apply:
   requires:
     - tasks

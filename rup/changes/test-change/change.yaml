@@ -1,0 +1,6 @@
+version: 1
+id: test-change
+flow: rup-lite
+state: draft
+approved: false
+affectedArtifacts: []
